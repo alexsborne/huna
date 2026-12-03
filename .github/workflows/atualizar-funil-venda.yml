@@ -12,6 +12,9 @@ on:
   schedule:
     - cron: '10 12 * * *'   # 09:10 em Brasília (UTC-3), 10 min depois do Funil de Pasta
     - cron: '10 19 * * *'   # 16:10 em Brasília
+  # TEMPORÁRIO, para o teste antes do merge: roda o ciclo neste branch sem publicar
+  push:
+    branches: [automacao-nuvem-funil-venda]
   workflow_dispatch:
     inputs:
       publicar:
@@ -67,7 +70,7 @@ jobs:
           exit $code
 
       - name: Publicar os 5 painéis
-        if: github.event_name == 'schedule' || inputs.publicar
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publicar)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
