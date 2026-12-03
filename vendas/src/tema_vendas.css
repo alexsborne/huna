@@ -1,0 +1,22 @@
+/* Tema "Vendas Realizadas" (13/11/2026) — paleta da aba Vendas Realizadas, aplicada ao painel inteiro.
+   Variáveis de todos os painéis num bloco só: funilvendas/_2 (--navy, --bg, --line, --c1..), _3 (--paper, --teal, --rule..), _4 (--sheet, --wash, --f-*..). */
+[data-theme="vendas"]{
+  --navy:#1f3a68; --navy-d:#152a4d; --navy-l:#3d6fb0;
+  --ink:#1c2333; --ink-2:#5b6476; --ink-3:#9aa1ae; --ink2:#5b6476; --ink3:#9aa1ae;
+  --bg:#f5f6f9; --paper:#f5f6f9; --card:#ffffff; --sheet:#ffffff;
+  --line:#dde1ea; --rule:#dde1ea; --wash:#eef2fa; --stripe:#f8f9fb;
+  --tint:rgba(31,58,104,.08); --tint-line:rgba(31,58,104,.22); --hdr-sub:#c9d6ee; --warn-bg:#fff8ec;
+  --c1:#1F3A68; --c2:#E0A030; --c3:#E4572E; --c4:#3D6FB0; --c5:#7A8AA6;
+  --c6:#2F8F6F; --c7:#B36B00; --c8:#8C2F39; --c9:#5B8BD0; --c10:#C9A227;
+  --c-meta:#DDE1EA; --c-ok:#1F3A68; --c-bad:#E4572E;
+  --teal:#1f3a68; --teal-l:#dfe7f4; --amber:#e0a030; --amber-l:#f8ecd2; --brick:#e4572e; --brick-l:#fadcd3; --violet:#3d6fb0;
+  --sel:#1f3a68; --warn:#e4572e;
+  --f-entrada:#a8b3c7; --f-atend:#e0a030; --f-negoc:#e4572e; --f-contr:#3d6fb0; --f-vend:#1f3a68; --f-perd:#9aa1ae;
+  --serif:"Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+}
+.vr-tema{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:inherit;opacity:.9;margin-left:12px;white-space:nowrap}
+.vr-tema select{font:inherit;font-size:12px;padding:4px 6px;border-radius:6px;border:1px solid #cfd5e0;background:#fff;color:#1c2333}
+/* _3 usa bege fixo (#efe9de) em trilhas, cabeçalhos de tabela e pílulas */
+[data-theme="vendas"] .hb .t,[data-theme="vendas"] .pill,[data-theme="vendas"] .prog{background:#eef2fa}
+[data-theme="vendas"] main th{background:#eef2fa}
+[data-theme="vendas"] main td{border-top-color:#eceef3}

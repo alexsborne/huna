@@ -1,0 +1,266 @@
+<div id="hdr">
+  <div class="hdr-in">
+    <div class="brand">
+      <div class="logo"><img src="data:image/png;base64,__LOGO__" alt="Nexo Gestão Imobiliária"></div>
+      <div class="stamp" title="Data e hora em que esta página foi gerada">
+        <span class="lb">Atualizado em</span>
+        <span class="dt">__BUILD__</span>
+      </div>
+    </div>
+    <div class="hd">
+      <h1>Painel do Funil de Venda — Villagio Siena</h1>
+      <p>Negociação, reserva e conversão &middot; CRM Imobmeet &middot; TAJ Empreendimentos</p>
+      <span class="badge">Extraído em __EXTRACAO__ &middot; <b id="bTot">142</b> cadastros &middot; <b id="bTags">12</b> tags em uso</span>
+    </div>
+    <div class="theme-switch"><label for="fTema" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Tema</label><select id="fTema"></select></div>
+  </div>
+  <nav id="tabs"><div class="tabs-in" id="tabsIn" role="tablist"></div></nav>
+  <div id="hchips"></div>
+</div>
+<div id="spacer"></div>
+
+<div class="wrap">
+  <div id="fbar">
+    <button type="button" class="btn sec" id="fbarToggle" aria-expanded="false" style="width:100%;justify-content:center;margin-bottom:11px">Filtros</button>
+    <div class="filters">
+      <div class="f"><label id="lEtapa">Passo do funil</label><div class="msel" id="fEtapa" data-dim="etapa" aria-labelledby="lEtapa"></div></div>
+      <div class="f"><label id="lProduto">Produto</label><div class="msel" id="fProduto" data-dim="produto" aria-labelledby="lProduto"></div></div>
+      <div class="f"><label id="lMarca">Imobiliária</label><div class="msel" id="fMarca" data-dim="tipo_imob" aria-labelledby="lMarca"></div></div>
+      <div class="f"><label id="lEquipe">Equipe</label><div class="msel" id="fEquipe" data-dim="equipe" aria-labelledby="lEquipe"></div></div>
+      <div class="f"><label id="lResp">Responsável</label><div class="msel" id="fResp" data-dim="responsavel" aria-labelledby="lResp"></div></div>
+      <div class="f"><label id="lOrigem">Origem</label><div class="msel" id="fOrigem" data-dim="origem" aria-labelledby="lOrigem"></div></div>
+      <div class="f"><label id="lFin">Finalidade</label><div class="msel" id="fFin" data-dim="finalidade" aria-labelledby="lFin"></div></div>
+      <div class="f"><label id="lRenda">Faixa de renda</label><div class="msel" id="fRenda" data-dim="faixa" aria-labelledby="lRenda"></div></div>
+      <div class="f"><label id="lMes">Mês de cadastro</label><div class="msel" id="fMes" data-dim="mes" aria-labelledby="lMes"></div></div>
+      <div class="f"><label id="lTag">Tag</label><div class="msel" id="fTag" data-dim="tag" aria-labelledby="lTag"></div></div>
+      <div class="f"><label id="lCat">Categoria de tag</label><div class="msel" id="fCat" data-dim="categoria" aria-labelledby="lCat"></div></div>
+      <div class="f"><label for="fModo">Combinação de tags</label>
+        <select id="fModo"><option value="or">Qualquer uma (OU)</option><option value="and">Todas (E)</option><option value="none">Somente sem tag</option></select></div>
+      <div class="f"><label>&nbsp;</label><button class="btn sec" id="btnClear">Limpar tudo</button></div>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div id="empty" class="card">
+    <h3>Nenhum cadastro neste recorte</h3>
+    <p class="note" style="margin-bottom:14px">A combinação de filtros aplicada não retorna nenhum registro.</p>
+    <button class="btn" id="btnUndo">Desfazer último filtro</button>
+    <button class="btn sec" id="btnClear2">Limpar tudo</button>
+  </div>
+
+  <div id="panels">
+
+  <section class="panel" data-tab="visao">
+    <h2 class="sec">Indicadores</h2>
+    <p class="hint">Clique num indicador para filtrar o painel inteiro por aquele passo; Ctrl/Cmd+clique acumula.</p>
+    <div class="grid kpis" id="kpis"></div>
+    <h2 class="sec">Comparativo entre produtos</h2>
+    <div class="card"><p class="ch-t">Cadastros por produto</p><p class="ch-s">"85 VILLAGIO SIENA" x "97 VILLAGIO SIENA ( LOTES BRDU )" — clique numa barra para isolar um produto.</p>
+      <div class="cbox"><canvas id="cProduto"></canvas></div><p class="note" id="nProduto"></p>
+      <button class="btn sec xs chart-export" data-chart="cProduto" data-title="Cadastros por produto">Exportar Excel</button></div>
+    <h2 class="sec">Funil de venda</h2>
+    <div class="grid two">
+      <div class="card"><p class="ch-t">Cadastros por passo do funil</p><p class="ch-s">Volume em cada estágio da negociação, na ordem do funil configurado no Imobmeet.</p>
+        <p class="hint">Clique em uma barra para filtrar o painel inteiro por aquele passo.</p>
+        <div class="cbox tall"><canvas id="cEtapa"></canvas></div><p class="note" id="nEtapa"></p>
+        <button class="btn sec xs chart-export" data-chart="cEtapa" data-title="Cadastros por passo do funil">Exportar Excel</button></div>
+      <div class="card"><p class="ch-t">Cadastros por mês e passo atual</p><p class="ch-s">Em que estágio estão os cadastros de cada safra mensal.</p>
+        <div class="cbox tall"><canvas id="cMes"></canvas></div><p class="note" id="nMes"></p>
+        <button class="btn sec xs chart-export" data-chart="cMes" data-title="Cadastros por mês e passo atual">Exportar Excel</button></div>
+    </div>
+    <h2 class="sec">Evolução no tempo</h2>
+    <div class="card"><p class="ch-t">Entradas no funil por dia</p><p class="ch-s">Data de entrada do cadastro no Funil de Venda.</p>
+      <div class="cbox tall"><canvas id="cTempo"></canvas></div><p class="note" id="nTempo"></p>
+      <button class="btn sec xs chart-export" data-chart="cTempo" data-title="Entradas no funil por dia">Exportar Excel</button></div>
+    <h2 class="sec">Resultado da negociação</h2>
+    <div class="card"><p class="ch-t">Valor de negócio somado e médio</p><p class="ch-s" id="nValor">—</p></div>
+  </section>
+
+  <section class="panel" data-tab="tempo">
+    <h2 class="sec">Tempo dentro de cada passo</h2>
+    <p class="hint">"Tempo no passo atual" = dias desde a última atualização do cadastro na ficha do Imobmeet (o CRM não expõe o histórico completo de todas as trocas de etapa; a última atualização é o mesmo proxy que o Imobmeet usa no cartão do quadro Kanban e que o Funil de Pasta já usa para "estagnado"). Considera só o recorte filtrado no topo.</p>
+    <div class="card"><p class="ch-t">Mediana de dias parado, por passo</p><p class="ch-s">Quanto tempo, em mediana, os cadastros de hoje estão sem nenhuma atualização em cada passo.</p>
+      <div class="cbox tall"><canvas id="cTempoEtapa"></canvas></div>
+      <button class="btn sec xs chart-export" data-chart="cTempoEtapa" data-title="Mediana de dias parado por passo">Exportar Excel</button></div>
+    <h2 class="sec">Resumo por passo</h2>
+    <div class="card">
+      <div class="tbar" data-table="tTempoResumo" data-name="tempo_por_passo" data-title="Resumo de tempo por passo"></div>
+      <div class="tw"><table id="tTempoResumo"></table></div>
+    </div>
+    <h2 class="sec">Tempo de cada cliente no passo atual</h2>
+    <div class="card">
+      <p class="ch-s">Uma linha por cadastro do recorte, do mais parado para o mais recente. Clique no cabeçalho para reordenar.</p>
+      <div class="tbar" data-table="tTempoCli" data-name="tempo_por_cliente" data-title="Tempo de cada cliente no passo atual"></div>
+      <div class="tw"><table id="tTempoCli"></table></div>
+    </div>
+  </section>
+
+  <section class="panel" data-tab="tags">
+    <h2 class="sec">Todas as tags em uso</h2>
+    <div class="grid two">
+      <div class="card"><p class="ch-t">Frequência de cada tag</p>
+        <p class="ch-s">Descoberta automaticamente a partir dos dados — qualquer tag nova aparece aqui e nos filtros.</p>
+        <p class="hint">Clique para filtrar; Ctrl/Cmd+clique acumula tags.</p>
+        <div class="cbox tall"><canvas id="cTags"></canvas></div><div class="legend" id="lgCat"></div></div>
+      <div class="card"><p class="ch-t">Tags por categoria</p><p class="ch-s">Agrupamento das marcações por natureza.</p>
+        <div class="cbox tall"><canvas id="cCat"></canvas></div><p class="note" id="nCat"></p></div>
+    </div>
+    <h2 class="sec">Mapa de calor</h2>
+    <div class="card"><p class="ch-t">Passo × tag</p><p class="ch-s">Onde cada marcação se concentra ao longo do funil. Clique numa célula para filtrar por passo e tag.</p>
+      <div class="tbar" data-table="tHeat" data-name="mapa_calor_passo_x_tag" data-title="Mapa de calor — passo × tag"></div>
+      <div class="tw"><table class="hm" id="tHeat"></table></div></div>
+    <h2 class="sec">Catálogo de tags</h2>
+    <div class="card">
+      <div class="tbar" data-table="tDim" data-name="catalogo_de_tags" data-title="Catálogo de tags"></div>
+      <div class="tw"><table id="tDim"></table></div>
+      <p class="note">Nenhuma tag é descartada: marcações fora das categorias conhecidas entram como <b>OUTROS</b> e continuam nos gráficos e filtros.</p></div>
+  </section>
+
+  <section class="panel" data-tab="perfil">
+    <h2 class="sec">Perfil do cliente</h2>
+    <div class="grid two">
+      <div class="card"><p class="ch-t">Finalidade declarada</p><p class="ch-s">Moradia ou investimento, quando informado na ficha.</p>
+        <div class="cbox"><canvas id="cFin"></canvas></div>
+        <button class="btn sec xs chart-export" data-chart="cFin" data-title="Finalidade declarada">Exportar Excel</button></div>
+      <div class="card"><p class="ch-t">Faixa de renda</p><p class="ch-s">Valor de renda informado na ficha, por faixa.</p>
+        <div class="cbox"><canvas id="cRenda"></canvas></div>
+        <button class="btn sec xs chart-export" data-chart="cRenda" data-title="Faixa de renda">Exportar Excel</button></div>
+    </div>
+    <h2 class="sec">Valor do negócio</h2>
+    <div class="card"><p class="ch-t">Faixa de valor de negócio</p><p class="ch-s" id="nValorFaixa">Considera só cadastros com valor de negócio informado.</p>
+      <div class="cbox"><canvas id="cValorNeg"></canvas></div>
+      <button class="btn sec xs chart-export" data-chart="cValorNeg" data-title="Faixa de valor de negócio">Exportar Excel</button></div>
+    <h2 class="sec">Origem dos cadastros</h2>
+    <div class="card"><p class="ch-t">Origem do cadastro</p><p class="ch-s">De onde vieram os cadastros do Funil de Venda.</p>
+      <div class="cbox tall"><canvas id="cOrigem"></canvas></div><p class="note" id="nOrigem"></p>
+      <button class="btn sec xs chart-export" data-chart="cOrigem" data-title="Origem do cadastro">Exportar Excel</button></div>
+  </section>
+
+  <section class="panel" data-tab="equipes">
+    <h2 class="sec">Volume por imobiliária e equipe</h2>
+    <div class="grid two">
+      <div class="card"><p class="ch-t">Imobiliária</p><p class="ch-s">HUNA (lançadora) x demais imobiliárias do mercado.</p>
+        <div class="cbox"><canvas id="cImob"></canvas></div>
+        <button class="btn sec xs chart-export" data-chart="cImob" data-title="Imobiliária">Exportar Excel</button></div>
+      <div class="card"><p class="ch-t">Equipe</p><p class="ch-s">Todas as equipes do recorte, da maior para a menor.</p>
+        <div class="cbox tall scroll" id="boxEquipe"><div class="cbox-inner" id="innerEquipe"><canvas id="cEquipe"></canvas></div></div>
+        <button class="btn sec xs chart-export" data-chart="cEquipe" data-title="Equipe">Exportar Excel</button></div>
+    </div>
+    <h2 class="sec">Ranking de corretores</h2>
+    <div class="card">
+      <p class="ch-s">Volume de cadastros por corretor responsável no recorte atual.</p>
+      <div class="tbar" data-table="tCorr" data-name="ranking_corretores" data-title="Ranking de corretores"></div>
+      <div class="tw"><table id="tCorr"></table></div>
+    </div>
+  </section>
+
+  <section class="panel" data-tab="times">
+    <h2 class="sec">Volume por hierarquia</h2>
+    <p class="hint">Filtre por Imobiliária (e os demais filtros do topo) e veja o recorte estratificado em 5 gráficos: Imobiliária = 1ª palavra da equipe; Equipe = palavra(s) do meio; Gerente = nome depois do "-" (ex.: "ADÃO SOLO - ALESSANDRO" → Adão / Solo / Alessandro). Os 5 gráficos já vêm abertos com o recorte todo; clique numa barra para restringir os níveis à direita; clique de novo para recolher.</p>
+    <div class="grid three" style="align-items:start">
+      <div class="card"><p class="ch-t">Imobiliária</p><p class="ch-s">Todas as imobiliárias do recorte.</p>
+        <div class="cbox tall scroll" id="boxT3Imob"><div class="cbox-inner" id="innerT3Imob"><canvas id="t3Imob"></canvas></div></div><p class="note" id="nT3Imob"></p>
+        <button class="btn sec xs chart-export" data-chart="t3Imob" data-title="Imobiliária">Exportar Excel</button></div>
+      <div class="card"><p class="ch-t">Equipe</p><p class="ch-s">Todas as equipes do recorte; restringe se uma imobiliária estiver selecionada acima.</p>
+        <div class="cbox tall scroll" id="boxT3Eq"><div class="cbox-inner" id="innerT3Eq"><canvas id="t3Eq"></canvas></div></div><p class="note" id="nT3Eq"></p>
+        <button class="btn sec xs chart-export" data-chart="t3Eq" data-title="Equipe">Exportar Excel</button></div>
+      <div class="card"><p class="ch-t">Gerente</p><p class="ch-s">Todos os gerentes do recorte (pode haver mais de um por equipe); restringe conforme a seleção acima.</p>
+        <div class="cbox tall scroll" id="boxT3Ger"><div class="cbox-inner" id="innerT3Ger"><canvas id="t3Ger"></canvas></div></div><p class="note" id="nT3Ger"></p>
+        <button class="btn sec xs chart-export" data-chart="t3Ger" data-title="Gerente">Exportar Excel</button></div>
+    </div>
+    <div class="grid two" style="align-items:start;margin-top:14px">
+      <div class="card"><p class="ch-t">Corretor</p><p class="ch-s">Todos os corretores (responsáveis) do recorte; restringe se um gerente estiver selecionado acima.</p>
+        <div class="cbox tall scroll" id="boxT3Corr"><div class="cbox-inner" id="innerT3Corr"><canvas id="t3Corr"></canvas></div></div><p class="note" id="nT3Corr"></p>
+        <button class="btn sec xs chart-export" data-chart="t3Corr" data-title="Corretor">Exportar Excel</button></div>
+      <div class="card"><p class="ch-t">Cliente</p><p class="ch-s">Todos os clientes do recorte, do cadastro mais antigo pro mais recente — altura da barra é há quantos dias foi cadastrado.</p>
+        <div class="cbox tall scroll" id="boxT3Cli"><div class="cbox-inner" id="innerT3Cli"><canvas id="t3Cli"></canvas></div></div><p class="note" id="nT3Cli"></p>
+        <button class="btn sec xs chart-export" data-chart="t3Cli" data-title="Cliente">Exportar Excel</button></div>
+    </div>
+    <div class="card" id="t3DetalheBox" style="display:none;margin-top:14px">
+      <p class="ch-t">Dados do cliente selecionado</p>
+      <div id="t3Detalhe"></div>
+    </div>
+  </section>
+
+  <section class="panel" data-tab="previsao2">
+    <h2 class="sec">Previsão x Execução — por Imobiliária</h2>
+    <p class="hint">Mesma expectativa de cadastros por imobiliária usada no Painel do Funil de Pasta, planilha "Expectativa de vendas - SIENA" (Lançadoras e Mercado, fornecida pelo usuário em 11/09/2026) — meta acumulada do funil inteiro, sem período. A execução conta cadastros de Villagio Siena no Funil de Venda (produtos 85 e 97 juntos) e agora respeita todos os filtros do topo (Passo, Produto, Mês, Equipe...), além do filtro "Imobiliária" (Lançadora x Mercado).</p>
+    <div class="grid kpis" id="prev2Kpis"></div>
+    <p class="hint" id="nPrev2Sel"></p>
+
+    <h2 class="sec">Quem está mais perto da expectativa</h2>
+    <div class="card"><p class="ch-t">Meta x execução por imobiliária</p><p class="ch-s">Lançadoras e Mercado juntos, ordenados da imobiliária mais próxima (ou acima) da meta para a mais distante.</p>
+      <div class="cbox tall scroll" id="boxPrev2Imob"><div class="cbox-inner" id="innerPrev2Imob"><canvas id="cPrev2Imob"></canvas></div></div><p class="note" id="nPrev2Imob"></p>
+      <button class="btn sec xs chart-export" data-chart="cPrev2Imob" data-title="Meta x execução por imobiliária (SIENA)">Exportar Excel</button></div>
+
+    <h2 class="sec">Volume por hierarquia (mesmos gráficos da aba Times)</h2>
+    <p class="hint">Imobiliária → Equipe → Gerente → Corretor → Cliente, calculados no mesmo recorte desta aba (filtros do topo + card selecionado acima). Clique numa barra pra restringir os níveis à direita; clique de novo pra recolher.</p>
+    <div class="grid three" style="align-items:start">
+      <div class="card"><p class="ch-t">Imobiliária</p><p class="ch-s">Todas as imobiliárias do recorte.</p>
+        <div class="cbox tall scroll" id="boxP2Imob"><div class="cbox-inner" id="innerP2Imob"><canvas id="p2Imob"></canvas></div></div><p class="note" id="nP2Imob"></p>
+        <button class="btn sec xs chart-export" data-chart="p2Imob" data-title="Imobiliária">Exportar Excel</button></div>
+      <div class="card"><p class="ch-t">Equipe</p><p class="ch-s">Restringe se uma imobiliária estiver selecionada acima.</p>
+        <div class="cbox tall scroll" id="boxP2Eq"><div class="cbox-inner" id="innerP2Eq"><canvas id="p2Eq"></canvas></div></div><p class="note" id="nP2Eq"></p>
+        <button class="btn sec xs chart-export" data-chart="p2Eq" data-title="Equipe">Exportar Excel</button></div>
+      <div class="card"><p class="ch-t">Gerente</p><p class="ch-s">Pode haver mais de um gerente por equipe.</p>
+        <div class="cbox tall scroll" id="boxP2Ger"><div class="cbox-inner" id="innerP2Ger"><canvas id="p2Ger"></canvas></div></div><p class="note" id="nP2Ger"></p>
+        <button class="btn sec xs chart-export" data-chart="p2Ger" data-title="Gerente">Exportar Excel</button></div>
+    </div>
+    <div class="grid two" style="align-items:start;margin-top:14px">
+      <div class="card"><p class="ch-t">Corretor</p><p class="ch-s">Restringe se um gerente estiver selecionado acima.</p>
+        <div class="cbox tall scroll" id="boxP2Corr"><div class="cbox-inner" id="innerP2Corr"><canvas id="p2Corr"></canvas></div></div><p class="note" id="nP2Corr"></p>
+        <button class="btn sec xs chart-export" data-chart="p2Corr" data-title="Corretor">Exportar Excel</button></div>
+      <div class="card"><p class="ch-t">Cliente</p><p class="ch-s">Do cadastro mais antigo pro mais recente — altura da barra é há quantos dias foi cadastrado.</p>
+        <div class="cbox tall scroll" id="boxP2Cli"><div class="cbox-inner" id="innerP2Cli"><canvas id="p2Cli"></canvas></div></div><p class="note" id="nP2Cli"></p>
+        <button class="btn sec xs chart-export" data-chart="p2Cli" data-title="Cliente">Exportar Excel</button></div>
+    </div>
+    <div class="card" id="p2DetalheBox" style="display:none;margin-top:14px">
+      <p class="ch-t">Dados do cliente selecionado</p>
+      <div id="p2Detalhe"></div>
+    </div>
+
+    <h2 class="sec">Detalhamento por imobiliária</h2>
+    <div class="card"><p class="ch-s">Uma linha por imobiliária da planilha SIENA (Lançadoras e Mercado juntas).</p>
+      <div class="tbar" data-table="tPrev2" data-name="previsao_x_execucao_imobiliaria" data-title="Previsão x Execução por imobiliária"></div>
+      <div class="tw"><table id="tPrev2"></table></div>
+      <p class="note" id="nPrev2"></p></div>
+
+    <h2 class="sec">Cadastros fora da previsão</h2>
+    <div class="card"><p class="ch-s">Equipes do Mercado com cadastros reais no CRM sem imobiliária correspondente na planilha SIENA.</p>
+      <div class="tbar" data-table="tPrev2Fora" data-name="fora_da_previsao_imobiliaria" data-title="Cadastros fora da previsão"></div>
+      <div class="tw"><table id="tPrev2Fora"></table></div>
+      <p class="note" id="nPrev2Fora"></p></div>
+  </section>
+
+  <section class="panel" data-tab="alertas">
+    <h2 class="sec">Pontos de atenção</h2>
+    <p class="hint">Clique num card para restringir a tabela abaixo a esse motivo; Ctrl/Cmd+clique acumula mais de um.</p>
+    <div class="grid three" id="alerts"></div>
+    <h2 class="sec">Cadastros que exigem ação</h2>
+    <div class="card">
+      <p class="ch-s">Parado 14+ dias sem concluir, sem e-mail, sem tag, corretor sem contato localizado no Imobmeet e possível cadastro duplicado.</p>
+      <div class="tbar" data-table="tAcao" data-name="cadastros_para_acao" data-title="Cadastros que exigem ação"></div>
+      <div class="tw"><table id="tAcao"></table></div>
+      <p class="note" id="nAcao"></p></div>
+  </section>
+
+  <section class="panel" data-tab="base">
+    <h2 class="sec">Base de Cadastros</h2>
+    <div class="card">
+      <div class="tbar" data-table="tLeads" data-name="base_de_cadastros" data-title="Base de Cadastros — Funil de Venda (Villagio Siena)">
+        <input type="search" id="q" placeholder="Buscar nome, telefone, e-mail, equipe…" style="max-width:280px">
+      </div>
+      <div class="tw"><table id="tLeads"></table></div>
+      <p class="note" id="nLeads"></p></div>
+  </section>
+
+  </div>
+
+  <footer>
+    <b>Fonte:</b> CRM Imobmeet — TAJ Empreendimentos e Participações S/A, Funil de Venda (ID 126), produtos "85 VILLAGIO SIENA" e "97 VILLAGIO SIENA ( LOTES BRDU )". Use o filtro "Produto" no topo para ver um empreendimento, o outro, ou os dois juntos (padrão sem filtro = os dois). Extração em __EXTRACAO__.<br>
+    <b>Método:</b> tags lidas do seletor de marcações da ficha de cada cadastro (somente as marcadas). Um cadastro pode ter várias tags, então a soma das tags é maior que o total de cadastros. "Tempo no passo atual" usa a data de última atualização do cadastro como proxy, na ausência de um histórico completo de trocas de etapa no CRM — ver aba "Tempo por Etapa".<br>
+    <b>Passos do funil</b> seguem a ordem configurada no quadro Kanban do Imobmeet para o Funil de Venda (Visita Espontânea → … → Contrato Finalizado / Venda Perdida / Descarte); só aparecem aqui os passos com pelo menos 1 cadastro de Villagio Siena.<br>
+    <b>Exportações</b> respeitam sempre os filtros, a ordenação e a busca ativos no momento do clique.<br>
+    <span id="fMeta"></span>
+  </footer>
+</div>

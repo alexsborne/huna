@@ -1,0 +1,7 @@
+/* ===== tabelas zebradas (Funil de Venda) =====
+   Linhas ímpares no fundo do card, pares com um tom do azul do tema — acompanha os 5 temas.
+   O hover fica mais forte que o zebrado. Injetado só por rebuild_vendas.py / rebuild_vendas_2.py
+   (head2.html é compartilhado com o Funil de Pasta e não é alterado). */
+tbody tr:nth-child(odd){background:var(--card)}
+tbody tr:nth-child(even){background:var(--tint);background:color-mix(in srgb,var(--navy) 8%,var(--card))}
+tbody tr:hover{background:var(--tint-line);background:color-mix(in srgb,var(--navy) 17%,var(--card))}
