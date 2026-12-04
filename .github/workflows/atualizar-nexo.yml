@@ -1,12 +1,11 @@
-name: sincHuna — Funil de Pasta
+name: Funil de Pasta (manual, fora do sincHuna)
 
 # Roda a rotina diária (login no Imobmeet -> extrai -> valida -> rebuild -> publica)
 # sem depender de nenhum computador local. Réplica em nuvem de automacao/atualizar.py
 # (ver automation/atualizar.py neste repositório, mesmo script com GIT_INPLACE=1).
+# Agendamento desligado em 04/12/2026 a pedido do usuário: o sincHuna atualiza só o
+# Funil de Venda. Continua disponível para rodar à mão (Actions > Run workflow).
 on:
-  schedule:
-    - cron: '0 12 * * *'    # 09:00 em Brasília (UTC-3, sem horário de verão)
-    - cron: '0 19 * * *'    # 16:00 em Brasília
   workflow_dispatch: {}
 
 permissions:
