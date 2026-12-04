@@ -62,6 +62,7 @@ import shutil
 import datetime
 import unicodedata
 import subprocess
+import time
 import traceback
 from pathlib import Path
 from collections import Counter
@@ -729,7 +730,17 @@ def git_publish(files=None):
     run(['git', '-C', str(target_dir), 'add', '--'] + files)
     msg = 'Atualização automática — {}'.format(datetime.datetime.now().strftime('%d/%m/%Y %H:%M'))
     run(['git', '-C', str(target_dir), 'commit', '-m', msg])
-    run(['git', '-C', str(target_dir), 'push', 'origin', 'main'])
+    # Outro processo (outra execução do sincHuna, o ciclo do Funil de Venda ou o PC) pode ter
+    # publicado na main depois do checkout: traz essas mudanças antes do push e tenta de novo.
+    for tentativa in range(4):
+        try:
+            run(['git', '-C', str(target_dir), 'pull', '--rebase', 'origin', 'main'])
+            run(['git', '-C', str(target_dir), 'push', 'origin', 'main'])
+            break
+        except RuntimeError:
+            if tentativa == 3:
+                raise
+            time.sleep(15 * (tentativa + 1))
     log('publicado em alexsborne/huna ({}).'.format(', '.join(files)))
     return True
 
