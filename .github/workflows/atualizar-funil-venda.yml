@@ -1,4 +1,4 @@
-name: sincHuna — Funil de Venda
+name: sincHuna
 
 # Ciclo completo dos 5 painéis do Funil de Venda (funilvendas a funilvendas_5) sem
 # depender do computador local: extrai o funil 126 do Imobmeet, corrige contra o Kanban,
@@ -10,8 +10,8 @@ name: sincHuna — Funil de Venda
 # do Actions de um repositório público são públicos e o log cita nomes e telefones.
 on:
   schedule:
-    - cron: '10 12 * * *'   # 09:10 em Brasília (UTC-3), 10 min depois do Funil de Pasta
-    - cron: '10 19 * * *'   # 16:10 em Brasília
+    - cron: '0 12 * * *'    # 09:00 em Brasília (UTC-3, sem horário de verão)
+    - cron: '0 19 * * *'    # 16:00 em Brasília
   workflow_dispatch:
     inputs:
       publicar:
