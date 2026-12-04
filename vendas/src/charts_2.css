@@ -1,0 +1,29 @@
+/* Paleta dos gráficos do funilvendas_2 por tema (06/10/2026): todas as cores de gráfico saem daqui, nas
+   mesmas famílias de cor de cada tema. --c1..--c10 = séries/categorias (ordem pensada para cores vizinhas
+   contrastarem); --c-meta = barra de meta; --c-ok / --c-bad = execução na meta ou acima / abaixo.
+   Lidas pelo venda_2.js (loadPalette) na carga e a cada troca de tema. Hex de 6 dígitos (fade/lum dependem disso). */
+:root{
+  --c1:#1F2A66; --c2:#4F6BED; --c3:#3FA9C9; --c4:#8FA2F0; --c5:#6C5BD6;
+  --c6:#7FC4DE; --c7:#2E3D8C; --c8:#A9B6E8; --c9:#4A5A99; --c10:#141C47;
+  --c-meta:#C9D2EE; --c-ok:#1F2A66; --c-bad:#3FA9C9;
+}
+:root[data-theme="nexo-noite"]{
+  --c1:#9FB0FF; --c2:#5EC8E6; --c3:#6E85F5; --c4:#C7D0FF; --c5:#A78BFA;
+  --c6:#3FA9C9; --c7:#7C8CE0; --c8:#DDE3FF; --c9:#8FD8EE; --c10:#5A6FD8;
+  --c-meta:#3A4A8C; --c-ok:#9FB0FF; --c-bad:#A78BFA;
+}
+:root[data-theme="abissal"]{
+  --c1:#5EEAD4; --c2:#22D3EE; --c3:#14B8A6; --c4:#99F6E4; --c5:#38BDF8;
+  --c6:#2DD4BF; --c7:#67E8F9; --c8:#0D9488; --c9:#A7F3D0; --c10:#34D399;
+  --c-meta:#1F4A40; --c-ok:#5EEAD4; --c-bad:#38BDF8;
+}
+:root[data-theme="bordo"]{
+  --c1:#8A1538; --c2:#D4688A; --c3:#5C0E26; --c4:#F0B3C6; --c5:#A3234F;
+  --c6:#B8577A; --c7:#6E2840; --c8:#E8A0B8; --c9:#C2456E; --c10:#9C4A63;
+  --c-meta:#EBD3DA; --c-ok:#8A1538; --c-bad:#E07A9B;
+}
+:root[data-theme="terracota"]{
+  --c1:#9A3412; --c2:#EA580C; --c3:#7C2D12; --c4:#F59E6B; --c5:#C2410C;
+  --c6:#B45309; --c7:#D97757; --c8:#FBC9A6; --c9:#A16207; --c10:#E07B39;
+  --c-meta:#F1DCCB; --c-ok:#9A3412; --c-bad:#F59E6B;
+}

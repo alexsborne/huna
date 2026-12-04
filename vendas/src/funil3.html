@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="googlebot" content="noindex,nofollow">
+<meta name="theme-color" content="#14182b">
+<title>Funil de Venda — Nexo</title>
+<style>
+/* funilvendas_3 — visual próprio (12/10/2026): masthead escuro + papel claro, numerais serifados,
+   gráficos em HTML puro (sem biblioteca). Qualquer barra, linha ou card clicável vira filtro global. */
+:root{
+  --paper:#f5f2ec; --card:#fffdf9; --ink:#14182b; --ink2:#4a4f63; --ink3:#8a8d99; --rule:#e3ddd1;
+  --teal:#0e6b66; --teal-l:#d7ebe8; --amber:#c98a0b; --amber-l:#f6e8c9; --brick:#b0503a; --brick-l:#f3ddd6;
+  --violet:#5b4fa8; --sel:#14182b;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:"Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.45 var(--sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.num{font-variant-numeric:tabular-nums}
+
+/* masthead */
+.mast{background:var(--ink);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 1px 0 #000}
+.mast-in{max-width:1440px;margin:0 auto;padding:14px 28px 0;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.mast .logo{height:34px;width:auto;display:block}
+.mast h1{margin:0;font:600 19px/1.1 var(--serif);letter-spacing:.2px}
+.mast h1 small{display:block;font:12px var(--sans);color:#a9aec4;margin-top:3px;letter-spacing:0}
+.mast nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}
+.mast nav a{color:#c9cde0;text-decoration:none;font-size:12.5px;padding:7px 10px;border-radius:6px}
+.mast nav a:hover{background:#262b45;color:#fff}
+.fbar{max-width:1440px;margin:0 auto;padding:12px 28px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fbar select,.fbar input{background:#1f2440;color:#e9ebf5;border:1px solid #33395a;border-radius:7px;padding:6px 8px;font:12.5px var(--sans);max-width:190px}
+.fbar select:focus,.fbar input:focus{outline:2px solid var(--amber);outline-offset:1px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-left:6px}
+.chip{background:var(--amber);color:var(--ink);border:0;border-radius:999px;padding:4px 10px 4px 11px;font-size:12px;font-weight:600;cursor:pointer}
+.chip b{font-weight:400;opacity:.7;margin-right:4px}
+.chip:after{content:"×";margin-left:7px;opacity:.6}
+.clear{background:none;border:1px solid #4b5276;color:#c9cde0;border-radius:999px;padding:4px 11px;font-size:12px;cursor:pointer}
+.clear:hover{border-color:#fff;color:#fff}
+.hint{color:#7f85a3;font-size:12px;margin-left:auto}
+
+/* layout */
+main{max-width:1440px;margin:0 auto;padding:26px 28px 80px}
+.sec{margin-top:44px}
+.sec-h{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:18px}
+.sec-h .no{font:italic 15px var(--serif);color:var(--amber)}
+.sec-h h2{margin:0;font:600 24px/1.1 var(--serif)}
+.sec-h p{margin:0 0 0 auto;color:var(--ink3);font-size:12.5px;max-width:560px;text-align:right}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:18px 20px}
+.card h3{margin:0 0 4px;font:600 14px var(--sans);letter-spacing:.1px}
+.card .sub{margin:0 0 14px;color:var(--ink3);font-size:12px}
+
+/* KPIs */
+.kpis{display:grid;gap:0;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.kpi{padding:18px 20px;border-right:1px solid var(--rule);cursor:default;position:relative}
+.kpi:last-child{border-right:0}
+.kpi[data-dim]{cursor:pointer}
+.kpi[data-dim]:hover{background:#faf6ee}
+.kpi.on{background:var(--amber-l)}
+.kpi .v{font:500 clamp(24px,2.3vw,34px)/1 var(--serif);letter-spacing:-.5px;white-space:nowrap}
+.kpi .l{margin-top:8px;font-size:12px;color:var(--ink2);text-transform:uppercase;letter-spacing:.6px}
+.kpi .d{margin-top:4px;font-size:12px;color:var(--ink3)}
+.kpi .bar{position:absolute;left:0;bottom:0;height:3px}
+
+/* funil */
+.funnel{display:grid;grid-template-columns:150px 1fr;gap:0 18px}
+.phase{grid-column:1;font:600 12px var(--sans);text-transform:uppercase;letter-spacing:.8px;padding:10px 0;border-top:1px solid var(--rule);cursor:pointer}
+.phase span{display:block;font:500 24px/1.1 var(--serif);text-transform:none;letter-spacing:0;margin-top:4px}
+.phase.on{color:var(--amber)}
+.stages{grid-column:2;border-top:1px solid var(--rule);padding:6px 0}
+.phase:first-of-type,.phase:first-of-type+.stages{border-top:0}
+
+/* barras horizontais */
+.hb{display:grid;grid-template-columns:minmax(120px,38%) 1fr auto;align-items:center;gap:4px 12px;padding:4px 6px;border-radius:6px;cursor:pointer}
+.hb:hover{background:#f3eee4}
+.hb .k{font-size:12.8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb .t{height:16px;background:#efe9de;border-radius:3px;overflow:hidden;display:flex}
+.hb .t i{display:flex;align-items:center;justify-content:center;height:100%;font:600 10px/1 var(--sans);font-style:normal;color:#fff;overflow:hidden;white-space:nowrap}
+.hb .n{font-size:12.5px;text-align:right;min-width:92px;color:var(--ink2)}
+.hb .n b{color:var(--ink);font-weight:600}
+.hb .sg{grid-column:2 / 4;display:flex;flex-wrap:wrap;gap:2px 12px;font-size:11.5px;color:var(--ink2);margin-top:-5px}
+.hb .sg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
+.hb.on{background:var(--amber-l)}
+.dim .hb:not(.on){opacity:.42}
+.more{margin-top:8px;background:none;border:0;color:var(--teal);font-weight:600;font-size:12.5px;cursor:pointer;padding:4px 6px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--ink2);margin:-6px 0 12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+
+/* colunas semanais */
+.cols{display:flex;align-items:flex-end;gap:3px;height:220px;padding-top:10px;border-bottom:1px solid var(--ink)}
+.col{flex:1;display:flex;flex-direction:column-reverse;cursor:pointer;min-width:6px;height:100%;justify-content:flex-start;position:relative}
+.col i{display:flex;align-items:center;justify-content:center;width:100%;font:600 10px/1 var(--sans);font-style:normal;color:#fff;overflow:hidden}
+.col .cv{display:block;font:600 10.5px/1 var(--sans);color:var(--ink2);text-align:center;padding-bottom:3px;font-style:normal;white-space:nowrap}
+.col .cv s{display:block;text-decoration:none;color:var(--teal);font-weight:600;padding-top:2px}
+@media (max-width:760px){.col .cv{writing-mode:vertical-rl;transform:rotate(180deg);margin:0 auto}.col .cv s{display:none}}
+.col:hover{filter:brightness(.88)}
+.col.on i{outline:2px solid var(--ink);outline-offset:-1px}
+.dim .col:not(.on){opacity:.35}
+.xl{display:flex;gap:3px;font-size:11px;color:var(--ink3);margin-top:6px}
+.xl span{flex:1;min-width:6px;white-space:nowrap;overflow:visible}
+
+/* tabelas */
+.tw{overflow:auto;max-height:620px;border:1px solid var(--rule);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:12.8px;background:var(--card)}
+th{position:sticky;top:0;background:#efe9de;text-align:left;font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--ink2);padding:9px 10px;white-space:nowrap;cursor:pointer;user-select:none}
+th.r,td.r{text-align:right}
+th[data-s="1"]:after{content:" ↑"} th[data-s="-1"]:after{content:" ↓"}
+td{padding:8px 10px;border-top:1px solid #efe9de;white-space:nowrap}
+tbody tr:hover td{background:#faf5ea}
+tr.click{cursor:pointer}
+tr.on td{background:var(--amber-l)!important}
+.pill{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;background:#efe9de;color:var(--ink2);margin-right:3px}
+.pill.L{background:var(--teal-l);color:var(--teal)}
+.st{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:0}
+.prog{display:inline-block;width:64px;height:8px;background:#efe9de;border-radius:4px;overflow:hidden;vertical-align:1px;margin-right:8px}
+.prog i{display:block;height:100%}
+
+/* alertas */
+.alerts{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.al{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--brick);border-radius:8px;padding:14px 16px;cursor:pointer}
+.al:hover{background:#fbf6ee}
+.al.on{background:var(--brick-l)}
+.al .v{font:500 30px/1 var(--serif)}
+.al .l{font-size:12.5px;font-weight:600;margin-top:6px}
+.al .d{font-size:11.5px;color:var(--ink3);margin-top:3px}
+
+.tools{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.tools input{border:1px solid var(--rule);background:var(--card);border-radius:7px;padding:8px 10px;font:13px var(--sans);width:300px}
+.btn{background:var(--ink);color:#fff;border:0;border-radius:7px;padding:8px 14px;font-size:12.5px;font-weight:600;cursor:pointer}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--ink)}
+.note{color:var(--ink3);font-size:12px;margin-top:10px}
+footer{color:var(--ink3);font-size:12px;border-top:1px solid var(--rule);padding-top:14px;margin-top:50px}
+
+@media (max-width:760px){
+  .mast-in,.fbar,main{padding-left:14px;padding-right:14px}
+  .mast{position:static}
+  html{scroll-padding-top:10px}
+  .mast nav{display:none}
+  .grid{grid-template-columns:1fr}
+  .funnel{grid-template-columns:1fr}
+  .phase,.stages{grid-column:1}
+  .hb{grid-template-columns:42% 1fr auto}
+  .hint{display:none}
+  .kpi .v{font-size:26px}
+}
+</style>
+</head>
+<body>
+__LOGO_SPRITE__
+<header class="mast">
+  <div class="mast-in">
+    <a href="index.html" title="Voltar à página inicial">__LOGO_USE__</a>
+    <h1>Funil de Venda<small>Extraído do Imobmeet em __BUILD__ · sem telefones e e-mails</small></h1>
+    <nav>
+      <a href="#resumo">Resumo</a><a href="#funil">Funil</a><a href="#tempo">Tempo</a><a href="#origem">Produtos &amp; origem</a>
+      <a href="#imob">Imobiliárias</a><a href="#tags">Tags</a><a href="#previsao">Previsão</a><a href="#atencao">Atenção</a><a href="#base">Base</a>
+    </nav>
+  </div>
+  <div class="fbar">
+    <select id="fProduto" data-dim="produto"><option value="">Produto</option></select>
+    <select id="fFase" data-dim="fase"><option value="">Fase</option></select>
+    <select id="fMarca" data-dim="marca"><option value="">Lançadora / Mercado</option></select>
+    <select id="fImob" data-dim="imob"><option value="">Imobiliária</option></select>
+    <select id="fMes" data-dim="mes"><option value="">Mês de entrada</option></select>
+    <select id="fOrigem" data-dim="origem"><option value="">Origem</option></select>
+    <input id="fResp" list="lResp" placeholder="Corretor…"><datalist id="lResp"></datalist>
+    <div class="chips" id="chips"></div>
+    <span class="hint">Clique em qualquer barra, linha ou card para filtrar tudo</span>
+  </div>
+</header>
+
+<main>
+  <section class="sec" id="resumo" style="margin-top:0">
+    <div class="kpis" id="kpis"></div>
+  </section>
+
+  <section class="sec" id="funil">
+    <div class="sec-h"><span class="no">01</span><h2>O funil, etapa por etapa</h2>
+      <p>Ordem do Kanban do Imobmeet. Quantidade de cadastros e valor de negócio em cada etapa.</p></div>
+    <div class="card"><div class="funnel" id="funnel"></div></div>
+  </section>
+
+  <section class="sec" id="tempo">
+    <div class="sec-h"><span class="no">02</span><h2>Entradas ao longo do tempo</h2>
+      <p>Cadastros por semana de entrada (segunda a domingo), com a parte que já virou contrato.</p></div>
+    <div class="card">
+      <div class="legend"><span><i style="background:var(--teal)"></i>Contrato finalizado</span><span><i style="background:#c7bfae"></i>Demais cadastros</span></div>
+      <div id="weeks"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="origem">
+    <div class="sec-h"><span class="no">03</span><h2>Produtos e origem</h2>
+      <p>De onde vêm os cadastros e para qual empreendimento.</p></div>
+    <div class="grid">
+      <div class="card"><h3>Produto</h3><p class="sub">Cadastros · valor de negócio</p><div id="bProduto"></div></div>
+      <div class="card"><h3>Origem do lead</h3><p class="sub">Cadastros · % que virou contrato</p><div id="bOrigem"></div></div>
+      <div class="card"><h3>Finalidade</h3><p class="sub">Cadastros</p><div id="bFinalidade"></div></div>
+      <div class="card"><h3>Faixa de valor de negócio</h3><p class="sub">Cadastros</p><div id="bFaixa"></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="imob">
+    <div class="sec-h"><span class="no">04</span><h2>Imobiliárias e corretores</h2>
+      <p>Clique numa linha para filtrar. Conversão = contratos finalizados ÷ cadastros.</p></div>
+    <div class="grid">
+      <div class="card"><h3>Lançadoras × Mercado</h3><p class="sub">Cadastros, com contratos finalizados em verde</p><div id="bMarca"></div></div>
+      <div class="card"><h3>Ranking de imobiliárias</h3><p class="sub" id="nImob"></p><div class="tw" style="max-height:420px"><table id="tImob"></table></div></div>
+    </div>
+    <div class="card" style="margin-top:18px"><h3>Corretores</h3><p class="sub" id="nResp"></p><div class="tw" style="max-height:460px"><table id="tResp"></table></div></div>
+  </section>
+
+  <section class="sec" id="tags">
+    <div class="sec-h"><span class="no">05</span><h2>Tags</h2>
+      <p>Marcações aplicadas nos cadastros, por categoria do catálogo.</p></div>
+    <div class="grid">
+      <div class="card"><h3>Categorias</h3><p class="sub">Cadastros com pelo menos uma tag da categoria</p><div id="bCat"></div></div>
+      <div class="card"><h3>Tags mais usadas</h3><p class="sub">Cadastros</p><div id="bTag"></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="previsao">
+    <div class="sec-h"><span class="no">06</span><h2>Previsão × execução — Villagio Siena</h2>
+      <p>Metas da planilha SIENA por imobiliária contra os cadastros de Siena (85 + 97 + Pasta de Clientes) no recorte atual.</p></div>
+    <div class="kpis" id="prevKpis" style="margin-bottom:18px"></div>
+    <div class="card"><div class="tw" style="max-height:560px"><table id="tPrev"></table></div><p class="note" id="nPrev"></p></div>
+  </section>
+
+  <section class="sec" id="atencao">
+    <div class="sec-h"><span class="no">07</span><h2>Pontos de atenção</h2>
+      <p>Clique num card para ver só esses cadastros em todo o painel.</p></div>
+    <div class="alerts" id="alerts"></div>
+  </section>
+
+  <section class="sec" id="base">
+    <div class="sec-h"><span class="no">08</span><h2>Base de cadastros</h2>
+      <p>Todos os cadastros do recorte. Clique no cabeçalho para ordenar.</p></div>
+    <div class="tools">
+      <input type="search" id="q" placeholder="Buscar cliente, corretor, equipe, tag…">
+      <button class="btn" id="csv">Baixar CSV do recorte</button>
+      <span class="note" id="nBase" style="margin:0"></span>
+    </div>
+    <div class="tw"><table id="tBase"></table></div>
+    <button class="more" id="baseMore"></button>
+  </section>
+
+  <footer>Nexo Gestão Imobiliária · Funil de Venda (funil 126 do Imobmeet, todos os produtos) · gerado em __BUILD__.
+    Telefones e e-mails de clientes e corretores foram removidos desta versão.</footer>
+</main>
+
+<script>
+const DATA = __DATA__;
+const CATMAP = __CATMAP__;
+
+/* ===== constantes ===== */
+const ORDEM=["Visita Espontânea","Lead Recebido","Em atendimento","Lead Quente","Lead Frio","Visita Agendada","Pré Cadastro",
+  "Negociação Corretor","Reserva","Proposta","Conferência BrDU","Pendente Nexo","Proposta Enviada para Assinatura","Proposta assinada",
+  "Elaboração Contrato","Enviado para assinatura","Contrato c/pendência","Devolvido Ass. Cliente","Contrato Finalizado",
+  "Venda Perdida","Lead Perdido","Descarte"];
+const FASES=[
+  {f:'Entrada',     c:'#8a7f6a', e:["Visita Espontânea","Lead Recebido"]},
+  {f:'Atendimento', c:'#c98a0b', e:["Em atendimento","Lead Quente","Lead Frio","Visita Agendada","Pré Cadastro"]},
+  {f:'Negociação',  c:'#5b4fa8', e:["Negociação Corretor","Reserva","Proposta","Conferência BrDU","Pendente Nexo","Proposta Enviada para Assinatura","Proposta assinada"]},
+  {f:'Contrato',    c:'#2f7fb0', e:["Elaboração Contrato","Enviado para assinatura","Contrato c/pendência","Devolvido Ass. Cliente"]},
+  {f:'Vendido',     c:'#0e6b66', e:["Contrato Finalizado"]},
+  {f:'Perdido',     c:'#b0503a', e:["Venda Perdida","Lead Perdido","Descarte"]}
+];
+const FASE_DE={}, FASE_COR={}; FASES.forEach(x=>{ FASE_COR[x.f]=x.c; x.e.forEach(e=>FASE_DE[e]=x.f); });
+const SIENA_PROD=new Set(["85 VILLAGIO SIENA","97 VILLAGIO SIENA ( LOTES BRDU )","Pasta de Clientes - SIENA"]);
+const LANC=[['HUNA',/^HUNA(\s|$)/],['Lopes',/^LOPES(\s|$)/],['URBS',/^URBS(\s|$)/],['AEVO',/^AEVO(\s|$)/],['Adão',/^ADAO(\s|$)/],['MyBroker',/^MY\s+BROKER(\s|$)/]];
+/* metas da planilha "Expectativa de vendas - SIENA" (11/09/2026), mesmas do funilvendas_2 */
+const SIENA2=[['AEVO',50,null],['Adão',60,null],['MyBroker',20,null],['HUNA',50,null],['URBS',35,null],['Lopes',5,null],
+  ['Mikasa',25,['MIKASA']],['Data Imóveis',5,['DATA']],['Hopp',20,['HOPP']],['Argon',10,['ARGON']],['Kadosh',8,['KADOSH']],
+  ['Provenda',10,['PROVENDA']],['Nex Imóveis',8,['NEX ']],['Alitz',2,['ALITZ']],['Veld Imobiliária',3,['VELD']],['RCF',5,['RCF']],
+  ['41 Business',5,['41 BUSINES']],['Inovart',5,['INOVART']],['Sharks',5,['SHARKS']],['AJ Imóveis',1,['AJ IMO']],
+  ['Paraíso Imóveis',1,['PARAISO']],['W',1,['W N NEGOCIOS']],['One Percent Prime',1,['ONE PERCENT']],['Villa Bamboo',25,['VILLA BAMB']],
+  ['Neri e Cabral',5,['NERI']],['VW Imóveis',5,['VW ']],['Alfa Center',5,['ALFA']],['Morar Mais',5,['MORAR']],['Rosa',5,['ROSA']],
+  ['Alpha Soluções',5,['ALPHA']],['Amiz',5,['AMIZ']],['Casa 41',5,['CASA 41']],['Lago Premium',5,['LAGO']],['Melhor Imóveis',5,['MELHOR']],
+  ['Portfólio',5,['PORTFOLIO']]].map(([imob,meta,keys])=>({imob,meta,keys}));
+const FAIXAS=[[0,'Não informado'],[400e3,'Até R$ 400 mil'],[500e3,'R$ 400–500 mil'],[650e3,'R$ 500–650 mil'],[Infinity,'Acima de R$ 650 mil']];
+const MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+
+/* ===== utilitários ===== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=n=>Number(n||0).toLocaleString('pt-BR');
+const pct=(a,b)=>b?(100*a/b).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%':'—';
+const money=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+function moneyC(v){ v=+v||0; if(v>=1e9) return 'R$ '+(v/1e9).toLocaleString('pt-BR',{maximumFractionDigits:2})+' bi';
+  if(v>=1e6) return 'R$ '+(v/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi';
+  if(v>=1e3) return 'R$ '+(v/1e3).toLocaleString('pt-BR',{maximumFractionDigits:0})+' mil'; return money(v); }
+const norm=s=>String(s||'').toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const sum=(a,f)=>a.reduce((s,r)=>s+(+f(r)||0),0);
+function groupBy(rows,f){ const m=new Map(); rows.forEach(r=>[].concat(f(r)).forEach(k=>{ if(!m.has(k)) m.set(k,[]); m.get(k).push(r); })); return m; }
+const mesLabel=m=>{ const [y,mm]=m.split('-'); return MESES[+mm-1]+'/'+y.slice(2); };
+function monday(iso){ const d=new Date(iso+'T12:00:00'); d.setDate(d.getDate()-((d.getDay()+6)%7)); return d.toISOString().slice(0,10); }
+const ddmm=iso=>iso.slice(8,10)+'/'+iso.slice(5,7);
+
+/* ===== campos derivados ===== */
+DATA.forEach(r=>{
+  const pre=(r.equipe||'').split(/\s*-\s*/)[0].trim();
+  const n=norm(pre); const l=LANC.find(([,re])=>re.test(n));
+  r.marca=l?l[0]:'Mercado';
+  r.tipo=l?'Lançadora':'Mercado';
+  r.imob=l?l[0]:(pre.split(/\s+/)[0]||'(sem imobiliária)');
+  r.fase=FASE_DE[r.etapa]||'Atendimento';
+  r.vendido=r.etapa==='Contrato Finalizado';
+  r.aberto=r.fase!=='Vendido'&&r.fase!=='Perdido';
+  r.semana=r.data?monday(r.data):'';
+  r.fin=r.finalidade&&r.finalidade!=='-'?r.finalidade:'Não informada';
+  r.faixa=FAIXAS.find(([lim])=>(+r.valor_negocio||0)<=lim)[1];
+  if(!(+r.valor_negocio)) r.faixa=FAIXAS[0][1];
+  r.tags_list=r.tags_list||[];
+  r.cats=[...new Set(r.tags_list.map(t=>CATMAP[t]||'OUTROS'))];
+  if(SIENA_PROD.has(r.produto)){
+    if(r.tipo==='Lançadora') r.prev=r.marca;
+    else { const hit=SIENA2.find(s=>s.keys&&s.keys.some(k=>n.includes(norm(k)))); r.prev=hit?hit.imob:'(fora da previsão)'; }
+  } else r.prev='(outro produto)';
+});
+const ALERTS=[
+  {k:'parado',  l:'Parado há 14+ dias',            d:'Sem movimento na ficha há 14 dias ou mais e ainda em aberto.', t:r=>r.aberto&&r.dias_sem_movimento>=14},
+  {k:'semtag',  l:'Sem nenhuma tag',               d:'Cadastro sem nenhuma marcação.', t:r=>!r.tags_list.length},
+  {k:'semmail', l:'Sem e-mail válido',             d:'E-mail vazio ou placeholder do CRM.', t:r=>r.sem_email==='Sim'},
+  {k:'semcont', l:'Corretor sem contato',          d:'Responsável não localizado na listagem de usuários.', t:r=>r.corretor_sem_contato},
+  {k:'dup',     l:'Possível duplicado',            d:'Mesmo telefone em mais de um cadastro.', t:r=>r.dup_tel},
+  {k:'pix',     l:'Tag FALTA PIX',                 d:'Cadastro marcado com FALTA PIX.', t:r=>r.tags_list.includes('FALTA PIX')}
+];
+DATA.forEach(r=>{ r.alertas=ALERTS.filter(a=>a.t(r)).map(a=>a.l); });
+
+/* ===== filtros globais ===== */
+const DIMS={produto:'Produto',fase:'Fase',etapa:'Etapa',marca:'Grupo',tipo:'Tipo',imob:'Imobiliária',mes:'Mês',semana:'Semana',
+  origem:'Origem',fin:'Finalidade',faixa:'Faixa',responsavel:'Corretor',cats:'Categoria',tags_list:'Tag',alertas:'Atenção',prev:'Previsão',vendido:'Status'};
+const ST={}; Object.keys(DIMS).forEach(d=>ST[d]=new Set());
+const vals=(r,d)=>Array.isArray(r[d])?r[d]:[r[d]];
+function rowsFor(except){
+  const act=Object.keys(ST).filter(d=>d!==except&&ST[d].size);
+  return act.length?DATA.filter(r=>act.every(d=>vals(r,d).some(v=>ST[d].has(v)))):DATA;
+}
+function toggle(d,v){ ST[d].has(v)?ST[d].delete(v):ST[d].add(v); render(); }
+function clearAll(){ Object.values(ST).forEach(s=>s.clear()); $('q').value=''; render(); }
+const isOn=(d,v)=>ST[d].has(v);
+const chipLabel=(d,v)=>d==='mes'?mesLabel(v):d==='semana'?'sem. de '+ddmm(v):d==='vendido'?(v?'Vendido':'Não vendido'):v;
+
+/* ===== componentes ===== */
+/* barras horizontais: items=[{k,n,v?,seg?:[[n,cor]],extra?}] */
+function hbars(el,items,dim,o){
+  o=o||{}; const max=Math.max(1,...items.map(i=>i.n)); const lim=o.limit||items.length;
+  const box=typeof el==='string'?$(el):el; box.classList.toggle('dim',ST[dim]&&ST[dim].size>0);
+  const open=box.dataset.open==='1';
+  const show=open?items:items.slice(0,lim);
+  box.innerHTML=show.map(i=>{
+    const seg=i.seg||[[i.n,o.color||'var(--ink)']];
+    return `<div class="hb${isOn(dim,i.k)?' on':''}" data-k="${esc(i.k)}" title="${esc(i.label||i.k)}">`+
+      `<span class="k">${esc(i.label||i.k)}</span><span class="t">${seg.map(([n,c,nm])=>`<i style="width:${100*n/max}%;background:${c}" title="${esc((nm?nm+': ':'')+nf(n))}"></i>`).join('')}</span>`+
+      `<span class="n num"><b>${nf(i.n)}</b>${i.extra?' · '+i.extra:''}</span>`+(seg.length>1?`<span class="sg num">${seg.map(([n,c,nm])=>`<span><i style="background:${c}"></i>${nf(n)}${nm?' '+esc(nm):''}</span>`).join('')}</span>`:'')+`</div>`;
+  }).join('')+(items.length>lim?`<button class="more">${open?'Mostrar menos':'Mostrar todos ('+items.length+')'}</button>`:'');
+  box.querySelectorAll('.hb').forEach(b=>b.onclick=()=>toggle(dim,o.keyType==='bool'?b.dataset.k==='true':b.dataset.k));
+  const m=box.querySelector('.more'); if(m) m.onclick=()=>{ box.dataset.open=open?'0':'1'; render(); };
+}
+/* tabela ordenável: cols=[{h,f(r)->valor,fmt?,r?:1}] */
+const SORT={};
+function table(id,cols,rows,o){
+  o=o||{}; const s=SORT[id]||(SORT[id]={c:o.c||0,d:o.d||-1});
+  const sorted=rows.slice().sort((a,b)=>{ const x=cols[s.c].f(a),y=cols[s.c].f(b);
+    return (typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y),'pt-BR'))*s.d; });
+  const lim=o.limit?Math.min(o.limit,sorted.length):sorted.length;
+  const t=$(id);
+  t.innerHTML='<thead><tr>'+cols.map((c,i)=>`<th class="${c.r?'r':''}" data-i="${i}"${s.c===i?` data-s="${s.d}"`:''}>${c.h}</th>`).join('')+'</tr></thead><tbody>'+
+    sorted.slice(0,lim).map(r=>`<tr class="${o.rowKey?'click':''}${o.rowKey&&o.on&&o.on(r)?' on':''}"${o.rowKey?` data-k="${esc(o.rowKey(r))}"`:''}>`+
+      cols.map(c=>{ const v=c.f(r); return `<td class="${c.r?'r num':''}">${c.fmt?c.fmt(v,r):esc(v)}</td>`; }).join('')+'</tr>').join('')+'</tbody>';
+  t.querySelectorAll('th').forEach(th=>th.onclick=()=>{ const i=+th.dataset.i; s.d=s.c===i?-s.d:(cols[i].r?-1:1); s.c=i; o.redraw?o.redraw():render(); });
+  if(o.rowKey&&o.onRow) t.querySelectorAll('tbody tr').forEach(tr=>tr.onclick=()=>o.onRow(tr.dataset.k));
+  return sorted;
+}
+const stat=(n,tot)=>`${nf(n)} <span style="color:var(--ink3)">(${pct(n,tot)})</span>`;
+const progress=(v,c)=>`<span class="prog"><i style="width:${Math.min(100,v)}%;background:${c}"></i></span>`;
+
+/* ===== seções ===== */
+function kpis(){
+  const R=rowsFor(), n=R.length, vend=R.filter(r=>r.vendido), ab=R.filter(r=>r.aberto), perd=R.filter(r=>r.fase==='Perdido');
+  const vv=sum(vend,r=>r.valor_negocio);
+  const K=[
+    {v:nf(n), l:'Cadastros', d:n===DATA.length?'base inteira':pct(n,DATA.length)+' da base'},
+    {v:moneyC(sum(R,r=>r.valor_negocio)), l:'Valor de negócio', d:'soma de todas as fichas'},
+    {v:nf(ab.length), l:'Em aberto', d:pct(ab.length,n)+' ainda no funil', dim:'fase', val:null},
+    {v:nf(vend.length), l:'Contratos finalizados', d:moneyC(vv)+' em contratos', dim:'vendido', val:true, c:'var(--teal)'},
+    {v:pct(vend.length,n), l:'Conversão', d:'contratos ÷ cadastros'},
+    {v:vend.length?moneyC(vv/vend.length):'—', l:'Ticket médio', d:'por contrato finalizado'},
+    {v:nf(perd.length), l:'Perdidos / descartados', d:pct(perd.length,n), dim:'fase', val:'Perdido', c:'var(--brick)'}
+  ];
+  $('kpis').innerHTML=K.map((k,i)=>`<div class="kpi${k.dim&&k.val!=null&&isOn(k.dim,k.val)?' on':''}"${k.dim&&k.val!=null?` data-i="${i}" data-dim`:''}>`+
+    `<div class="v num">${k.v}</div><div class="l">${k.l}</div><div class="d">${k.d}</div>${k.c?`<span class="bar" style="width:100%;background:${k.c}"></span>`:''}</div>`).join('');
+  $('kpis').querySelectorAll('[data-dim]').forEach(el=>{ const k=K[+el.dataset.i]; el.onclick=()=>toggle(k.dim,k.val); });
+}
+function funnel(){
+  const R=rowsFor('etapa'), byE=groupBy(R,r=>r.etapa), RF=rowsFor('fase'), byF=groupBy(RF,r=>r.fase);
+  const max=Math.max(1,...[...byE.values()].map(a=>a.length));
+  const anyE=ST.etapa.size>0;
+  const extra=[...byE.keys()].filter(e=>!ORDEM.includes(e));
+  $('funnel').innerHTML=FASES.map(F=>{
+    const etapas=F.e.concat(F.f==='Atendimento'?extra:[]).filter(e=>byE.has(e));
+    const nF=(byF.get(F.f)||[]).length;
+    return `<div class="phase${isOn('fase',F.f)?' on':''}" data-f="${F.f}" style="border-left:4px solid ${F.c};padding-left:10px">${F.f}<span class="num">${nf(nF)}</span>`+
+      `<small style="color:var(--ink3);font-weight:400;text-transform:none;letter-spacing:0">${pct(nF,RF.length)} · ${moneyC(sum(byF.get(F.f)||[],r=>r.valor_negocio))}</small></div>`+
+      `<div class="stages${anyE?' dim':''}">`+(etapas.length?etapas.map(e=>{ const a=byE.get(e);
+        return `<div class="hb${isOn('etapa',e)?' on':''}" data-e="${esc(e)}"><span class="k">${esc(e)}</span>`+
+          `<span class="t"><i style="width:${100*a.length/max}%;background:${F.c}"></i></span>`+
+          `<span class="n num"><b>${nf(a.length)}</b> · ${moneyC(sum(a,r=>r.valor_negocio))}</span></div>`; }).join('')
+        :'<div class="note" style="padding:6px">Nenhum cadastro nesta fase no recorte.</div>')+'</div>';
+  }).join('');
+  $('funnel').querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>toggle('etapa',b.dataset.e));
+  $('funnel').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>toggle('fase',b.dataset.f));
+}
+function weeks(){
+  const R=rowsFor('semana').filter(r=>r.semana), by=groupBy(R,r=>r.semana);
+  const ks=[...by.keys()].sort(); if(!ks.length){ $('weeks').innerHTML='<p class="note">Sem cadastros no recorte.</p>'; return; }
+  const all=[]; for(let d=new Date(ks[0]+'T12:00:00'); d.toISOString().slice(0,10)<=ks[ks.length-1]; d.setDate(d.getDate()+7)) all.push(d.toISOString().slice(0,10));
+  const max=Math.max(1,...all.map(k=>(by.get(k)||[]).length))*1.18, any=ST.semana.size>0;
+  const step=Math.ceil(all.length/14);
+  $('weeks').innerHTML=`<div class="cols${any?' dim':''}">`+all.map(k=>{ const a=by.get(k)||[], v=a.filter(r=>r.vendido).length;
+      return `<div class="col${isOn('semana',k)?' on':''}" data-k="${k}" title="Semana de ${ddmm(k)}: ${nf(a.length)} cadastros, ${nf(v)} contratos">`+
+        `<i style="height:${100*v/max}%;background:var(--teal)">${v/max*220>=14?nf(v):''}</i><i style="height:${100*(a.length-v)/max}%;background:#c7bfae">${(a.length-v)/max*220>=14?nf(a.length-v):''}</i><b class="cv">${nf(a.length)}${v?`<s>${nf(v)}</s>`:''}</b></div>`; }).join('')+
+    `</div><div class="xl">`+all.map((k,i)=>`<span>${i%step===0?ddmm(k):''}</span>`).join('')+'</div>'+
+    `<p class="note">Acima de cada coluna: total de cadastros da semana e, em verde, quantos já viraram contrato. Clique numa coluna para filtrar a semana.</p>`;
+  $('weeks').querySelectorAll('.col').forEach(c=>c.onclick=()=>toggle('semana',c.dataset.k));
+}
+function simple(el,dim,o){
+  o=o||{}; const R=rowsFor(dim), by=groupBy(R,r=>r[dim]);
+  let items=[...by].map(([k,a])=>{ const v=a.filter(r=>r.vendido).length;
+    return {k,n:a.length,seg:[[v,'var(--teal)','contratos'],[a.length-v,o.color||'#8f8676','demais']],extra:o.extra?o.extra(a):''}; });
+  if(o.order) items.sort((a,b)=>o.order.indexOf(a.k)-o.order.indexOf(b.k)); else items.sort((a,b)=>b.n-a.n);
+  hbars(el,items,dim,{limit:o.limit||10, keyType:o.keyType});
+}
+function imobs(){
+  const R=rowsFor('imob'), by=groupBy(R,r=>r.imob);
+  const rows=[...by].map(([k,a])=>({k,tipo:a[0].tipo,n:a.length,ab:a.filter(r=>r.aberto).length,v:a.filter(r=>r.vendido).length,
+    vv:sum(a.filter(r=>r.vendido),r=>r.valor_negocio),vt:sum(a,r=>r.valor_negocio)}));
+  $('nImob').textContent=nf(rows.length)+' imobiliárias no recorte';
+  table('tImob',[
+    {h:'Imobiliária',f:r=>r.k,fmt:(v,r)=>`<span class="pill${r.tipo==='Lançadora'?' L':''}">${r.tipo==='Lançadora'?'L':'M'}</span>${esc(v)}`},
+    {h:'Cadastros',f:r=>r.n,fmt:nf,r:1},{h:'Em aberto',f:r=>r.ab,fmt:nf,r:1},{h:'Contratos',f:r=>r.v,fmt:nf,r:1},
+    {h:'Conversão',f:r=>r.n?r.v/r.n:0,fmt:(v,r)=>progress(100*v*4,'var(--teal)')+pct(r.v,r.n),r:1},
+    {h:'Valor em contratos',f:r=>r.vv,fmt:moneyC,r:1}
+  ],rows,{c:1,rowKey:r=>r.k,on:r=>isOn('imob',r.k),onRow:k=>toggle('imob',k)});
+  const RR=rowsFor('responsavel'), br=groupBy(RR,r=>r.responsavel||'(sem responsável)');
+  const resp=[...br].map(([k,a])=>({k,imob:a[0].imob,n:a.length,v:a.filter(r=>r.vendido).length,p:a.filter(r=>r.aberto&&r.dias_sem_movimento>=14).length,vt:sum(a,r=>r.valor_negocio)}));
+  $('nResp').textContent=nf(resp.length)+' corretores no recorte · ordenado por cadastros';
+  table('tResp',[
+    {h:'Corretor',f:r=>r.k},{h:'Imobiliária',f:r=>r.imob},{h:'Cadastros',f:r=>r.n,fmt:nf,r:1},{h:'Contratos',f:r=>r.v,fmt:nf,r:1},
+    {h:'Conversão',f:r=>r.n?r.v/r.n:0,fmt:(v,r)=>pct(r.v,r.n),r:1},
+    {h:'Parados 14+ dias',f:r=>r.p,fmt:(v,r)=>v?`<span style="color:var(--brick);font-weight:600">${nf(v)}</span>`:'0',r:1},
+    {h:'Valor de negócio',f:r=>r.vt,fmt:moneyC,r:1}
+  ],resp,{c:2,limit:150,rowKey:r=>r.k,on:r=>isOn('responsavel',r.k),onRow:k=>toggle('responsavel',k)});
+}
+function tags(){
+  const R=rowsFor('cats'), byC=groupBy(R,r=>r.cats);
+  hbars('bCat',[...byC].map(([k,a])=>({k,n:a.length,extra:pct(a.length,R.length)})).sort((a,b)=>b.n-a.n),'cats',{color:'var(--violet)'});
+  const RT=rowsFor('tags_list'), byT=groupBy(RT,r=>r.tags_list);
+  hbars('bTag',[...byT].map(([k,a])=>({k,n:a.length,extra:CATMAP[k]?CATMAP[k].toLowerCase():'sem categoria'})).sort((a,b)=>b.n-a.n),'tags_list',{color:'var(--violet)',limit:12});
+}
+function previsao(){
+  const R=rowsFor('prev').filter(r=>SIENA_PROD.has(r.produto)), by=groupBy(R,r=>r.prev);
+  const rows=SIENA2.map(s=>{ const e=(by.get(s.imob)||[]).length; return {k:s.imob,tipo:s.keys?'Mercado':'Lançadora',meta:s.meta,e,p:s.meta?e/s.meta:0}; });
+  const meta=sum(rows,r=>r.meta), ex=sum(rows,r=>Math.min(r.e,r.meta)), bat=rows.filter(r=>r.e>=r.meta).length, fora=(by.get('(fora da previsão)')||[]).length;
+  $('prevKpis').innerHTML=[[nf(meta),'Meta total','soma das '+rows.length+' imobiliárias'],[nf(sum(rows,r=>r.e)),'Execução mapeada','cadastros de Siena casados com a planilha'],
+    [pct(ex,meta),'Atingimento','limitado à meta de cada uma'],[nf(bat)+' / '+rows.length,'Na meta ou acima',''],[nf(fora),'Fora da previsão','imobiliárias sem meta na planilha']]
+    .map(([v,l,d])=>`<div class="kpi"><div class="v num">${v}</div><div class="l">${l}</div><div class="d">${d}</div></div>`).join('');
+  table('tPrev',[
+    {h:'Imobiliária',f:r=>r.k,fmt:(v,r)=>`<span class="pill${r.tipo==='Lançadora'?' L':''}">${r.tipo==='Lançadora'?'L':'M'}</span>${esc(v)}`},
+    {h:'Meta',f:r=>r.meta,fmt:nf,r:1},{h:'Execução',f:r=>r.e,fmt:nf,r:1},
+    {h:'Atingimento',f:r=>r.p,fmt:v=>progress(100*v,v>=1?'var(--teal)':v>=.5?'var(--amber)':'var(--brick)')+pct(v,1),r:1},
+    {h:'Falta',f:r=>Math.max(0,r.meta-r.e),fmt:v=>v?nf(v):'<span style="color:var(--teal);font-weight:600">bateu</span>',r:1}
+  ],rows,{c:1,rowKey:r=>r.k,on:r=>isOn('prev',r.k),onRow:k=>toggle('prev',k)});
+  $('nPrev').textContent='Lançadoras casam pelo grupo da equipe; as do Mercado, por palavra-chave no nome da equipe. '+nf(fora)+' cadastro(s) de Siena de imobiliárias fora da planilha.';
+}
+function alerts(){
+  const R=rowsFor('alertas');
+  $('alerts').innerHTML=ALERTS.map(a=>{ const n=R.filter(a.t).length;
+    return `<div class="al${isOn('alertas',a.l)?' on':''}" data-l="${esc(a.l)}"><div class="v num">${nf(n)}</div><div class="l">${a.l}</div><div class="d">${a.d} ${pct(n,R.length)} do recorte.</div></div>`; }).join('');
+  $('alerts').querySelectorAll('.al').forEach(el=>el.onclick=()=>toggle('alertas',el.dataset.l));
+}
+let BASE_LIM=150, BASE_ROWS=[];
+const BASE_COLS=[
+  {h:'Nº',f:r=>+r.numero,r:1},{h:'Cliente',f:r=>r.nome||''},
+  {h:'Etapa',f:r=>r.etapa||'',fmt:(v,r)=>`<span class="st" style="background:${FASE_COR[r.fase]}"></span>${esc(v)}`},
+  {h:'Produto',f:r=>r.produto||''},{h:'Imobiliária',f:r=>r.imob},{h:'Corretor',f:r=>r.responsavel||''},{h:'Origem',f:r=>r.origem||''},
+  {h:'Valor negócio',f:r=>+r.valor_negocio||0,fmt:v=>v?money(v):'—',r:1},
+  {h:'Dias parado',f:r=>+r.dias_sem_movimento||0,fmt:(v,r)=>r.aberto&&v>=14?`<span style="color:var(--brick);font-weight:600">${v}</span>`:v,r:1},
+  {h:'Tags',f:r=>r.tags_list.join(' | '),fmt:(v,r)=>r.tags_list.map(t=>`<span class="pill">${esc(t)}</span>`).join('')||'—'},
+  {h:'Cadastro em',f:r=>r.data||'',fmt:(v,r)=>esc(r.cadastro)}
+];
+function base(){
+  const q=norm($('q').value.trim());
+  let R=rowsFor();
+  if(q) R=R.filter(r=>norm([r.nome,r.numero,r.responsavel,r.equipe,r.etapa,r.produto,r.origem,r.tags_list.join(' ')].join(' ')).includes(q));
+  BASE_ROWS=table('tBase',BASE_COLS,R,{c:0,limit:BASE_LIM,redraw:base});
+  const sh=Math.min(BASE_LIM,R.length);
+  $('nBase').textContent=`${nf(R.length)} cadastros no recorte${q?' (com busca)':''} · mostrando ${nf(sh)}`;
+  const m=$('baseMore'); m.style.display=R.length>BASE_LIM?'':'none'; m.textContent='Mostrar mais 300';
+}
+$('baseMore').onclick=()=>{ BASE_LIM+=300; base(); };
+$('q').oninput=()=>{ BASE_LIM=150; base(); };
+$('csv').onclick=()=>{
+  const cols=[['Nº','numero'],['Cliente','nome'],['Etapa','etapa'],['Fase','fase'],['Produto','produto'],['Imobiliária','imob'],['Equipe','equipe'],
+    ['Corretor','responsavel'],['Origem','origem'],['Finalidade','fin'],['Valor de renda','valor_renda'],['Valor de negócio','valor_negocio'],
+    ['Dias sem movimento','dias_sem_movimento'],['Dias desde cadastro','dias_cadastro'],['Tags','tags_list'],['Cadastro em','cadastro']];
+  const cell=v=>{ v=Array.isArray(v)?v.join(' | '):v==null?'':String(v); return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; };
+  const csv='﻿'+cols.map(c=>c[0]).join(';')+'\n'+BASE_ROWS.map(r=>cols.map(c=>cell(c[1].startsWith('valor')&&r[c[1]]!=null?String(r[c[1]]).replace('.',','):r[c[1]])).join(';')).join('\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  a.download='funil_de_venda_recorte.csv'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+
+/* ===== barra de filtros ===== */
+const SELS=[['fProduto','produto'],['fFase','fase',FASES.map(f=>f.f)],['fMarca','tipo'],['fImob','imob'],['fMes','mes'],['fOrigem','origem']];
+function fillSelects(){
+  SELS.forEach(([id,d,ord])=>{ const el=$(id); el.dataset.dim=d;
+    const cnt=groupBy(DATA,r=>r[d]); let ks=[...cnt.keys()].filter(Boolean);
+    ks=ord?ord.filter(k=>cnt.has(k)):d==='mes'?ks.sort().reverse():ks.sort((a,b)=>cnt.get(b).length-cnt.get(a).length);
+    el.insertAdjacentHTML('beforeend',ks.map(k=>`<option value="${esc(k)}">${esc(d==='mes'?mesLabel(k):k)} (${nf(cnt.get(k).length)})</option>`).join(''));
+    el.onchange=()=>{ if(el.value){ ST[d].add(el.value); el.value=''; render(); } };
+  });
+  $('lResp').innerHTML=[...new Set(DATA.map(r=>r.responsavel).filter(Boolean))].sort().map(v=>`<option value="${esc(v)}">`).join('');
+  $('fResp').onchange=()=>{ const v=$('fResp').value; if(DATA.some(r=>r.responsavel===v)){ ST.responsavel.add(v); $('fResp').value=''; render(); } };
+}
+function chips(){
+  const c=[]; Object.keys(ST).forEach(d=>ST[d].forEach(v=>c.push([d,v])));
+  $('chips').innerHTML=c.map(([d,v],i)=>`<button class="chip" data-i="${i}"><b>${DIMS[d]}</b>${esc(chipLabel(d,v))}</button>`).join('')+
+    (c.length?'<button class="clear" id="clearAll">Limpar tudo</button>':'');
+  $('chips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{ const [d,v]=c[+b.dataset.i]; ST[d].delete(v); render(); });
+  if(c.length) $('clearAll').onclick=clearAll;
+}
+
+function render(){
+  chips(); kpis(); funnel(); weeks();
+  simple('bProduto','produto',{extra:a=>moneyC(sum(a,r=>r.valor_negocio))});
+  simple('bOrigem','origem',{extra:a=>pct(a.filter(r=>r.vendido).length,a.length)+' contrato'});
+  simple('bFinalidade','fin');
+  simple('bFaixa','faixa',{order:FAIXAS.map(f=>f[1])});
+  simple('bMarca','marca');
+  imobs(); tags(); previsao(); alerts(); base();
+}
+fillSelects(); render();
+</script>
+</body>
+</html>

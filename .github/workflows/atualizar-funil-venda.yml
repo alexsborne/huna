@@ -1,0 +1,99 @@
+name: sincHuna — Funil de Venda
+
+# Ciclo completo dos 5 painéis do Funil de Venda (funilvendas a funilvendas_5) sem
+# depender do computador local: extrai o funil 126 do Imobmeet, corrige contra o Kanban,
+# reconstrói os painéis, confere os dados e testa no navegador (vendas/automacao/ciclo_funis.py)
+# e só então publica. Qualquer falha interrompe sem publicar.
+#
+# Os dados extraídos (rows_vendas*.json, contatos.tsv) ficam só na pasta temporária do
+# runner e nunca são commitados. O log detalhado também não é impresso, porque os logs
+# do Actions de um repositório público são públicos e o log cita nomes e telefones.
+on:
+  schedule:
+    - cron: '10 12 * * *'   # 09:10 em Brasília (UTC-3), 10 min depois do Funil de Pasta
+    - cron: '10 19 * * *'   # 16:10 em Brasília
+  workflow_dispatch:
+    inputs:
+      publicar:
+        description: 'Publicar no GitHub Pages ao final (desmarque para só testar)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: funil-venda
+  cancel-in-progress: false
+
+jobs:
+  ciclo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      TZ: America/Sao_Paulo
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar dependências
+        run: |
+          pip install -r automation/requirements.txt
+          # chrome: extração (channel='chrome'); chromium: testes de navegador
+          playwright install --with-deps chrome chromium
+
+      - name: Montar a pasta de trabalho
+        run: |
+          W="$RUNNER_TEMP/handoff"
+          echo "W=$W" >> "$GITHUB_ENV"
+          mkdir -p "$W/dados"
+          cp -r vendas/automacao vendas/src "$W/"
+          cp dados/catmap.json "$W/dados/"
+
+      - name: Rodar o ciclo (extração, correção, rebuild, conferências)
+        env:
+          IMOBMEET_USER: ${{ secrets.IMOBMEET_USER }}
+          IMOBMEET_PASS: ${{ secrets.IMOBMEET_PASS }}
+          LOGIN_MODE: auto
+        run: |
+          set +e
+          python "$W/automacao/ciclo_funis.py" > "$W/ciclo_stdout.txt" 2>&1
+          code=$?
+          # resumo sem as linhas de correção, que trazem nome/telefone/e-mail de clientes
+          grep -v -e '^- corrigido:' "$W/automacao/_ciclo_resumo.txt" | cut -c1-300 || true
+          exit $code
+
+      - name: Publicar os 5 painéis
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publicar)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull -q --rebase origin main
+          for f in funilvendas funilvendas_2 funilvendas_3 funilvendas_4 funilvendas_5; do
+            cp "$W/$f.html" "$f.html"
+          done
+          arqs="funilvendas.html funilvendas_2.html funilvendas_3.html funilvendas_4.html funilvendas_5.html"
+          # index.html é a landing: só é substituído pela landing nova (mesmo título),
+          # nunca removido nem trocado por outra página
+          if grep -q '<title>Nexo Gestão Imobiliária</title>' "$W/index.html"; then
+            cp "$W/index.html" index.html
+            arqs="$arqs index.html"
+          else
+            echo "::warning::landing gerada sem o título esperado; index.html mantido como está"
+          fi
+          if [ -z "$(git status --porcelain -- $arqs)" ]; then
+            echo "Nada mudou, nada a publicar."
+            exit 0
+          fi
+          n=$(grep -oE '[0-9]+ cadastros' "$W/automacao/log_ciclo_funis.txt" | tail -1)
+          git add -- $arqs
+          git commit -q -m "Atualização Funil de Venda $(date '+%d/%m/%Y %H:%M') — ${n:-? cadastros} (5 painéis)"
+          for i in 1 2 3 4; do
+            git push -q origin HEAD:main && break
+            sleep $((i * 15)); git pull -q --rebase origin main
+          done
+          git show origin/main:index.html | grep -q 'Nexo Gestão Imobiliária' || { echo "::error::index.html remoto não é a landing"; exit 1; }
+          echo "Publicado: $(git log -1 --format=%h)"

@@ -1,0 +1,45 @@
+/* ===== gráficos em vidro (glassmorphism) + seletor de tipo de gráfico ===== */
+/* fundo das telas: uma cor só (var(--bg) — no tema padrão é o cinza claro #f4f5f8), sem as manchas coloridas
+   que existiam aqui até 01/10/2026 (pedido do usuário) */
+body::before{content:none}
+
+.card.glass{position:relative;isolation:isolate;overflow:hidden;
+  background:linear-gradient(135deg,rgba(255,255,255,.74),rgba(255,255,255,.40));
+  background:linear-gradient(135deg,color-mix(in srgb,var(--card) 74%,transparent),color-mix(in srgb,var(--card) 40%,transparent));
+  -webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);
+  border:1px solid rgba(255,255,255,.7);
+  box-shadow:0 12px 36px -14px rgba(20,28,71,.30),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.28);
+  transition:box-shadow .2s ease,transform .2s ease}
+.card.glass:hover{box-shadow:0 18px 44px -14px rgba(20,28,71,.36),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.3)}
+/* reflexo diagonal */
+.card.glass::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(160deg,rgba(255,255,255,.50) 0%,rgba(255,255,255,.12) 30%,rgba(255,255,255,0) 55%)}
+/* filete de luz na borda superior */
+.card.glass::after{content:"";position:absolute;left:8%;right:8%;top:0;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.98),transparent)}
+:root[data-theme="nexo-noite"] .card.glass,:root[data-theme="abissal"] .card.glass{
+  background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
+  background:linear-gradient(135deg,color-mix(in srgb,var(--card) 66%,transparent),color-mix(in srgb,var(--card) 34%,transparent));
+  border-color:rgba(255,255,255,.14);
+  box-shadow:0 14px 40px -14px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(255,255,255,.04)}
+:root[data-theme="nexo-noite"] .card.glass::before,:root[data-theme="abissal"] .card.glass::before{
+  background:linear-gradient(160deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,.04) 30%,rgba(255,255,255,0) 55%)}
+:root[data-theme="nexo-noite"] .card.glass::after,:root[data-theme="abissal"] .card.glass::after{
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent)}
+
+/* seletor do tipo de gráfico */
+.ctype{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:0 0 8px}
+.ctype label{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);font-weight:700}
+.ctype select{width:auto;min-width:150px;max-width:100%;padding:6px 30px 6px 13px;font-size:12.5px;font-weight:650;color:var(--navy);cursor:pointer;
+  appearance:none;-webkit-appearance:none;border-radius:999px;border:1px solid rgba(255,255,255,.75);
+  background-color:rgba(255,255,255,.55);background-color:color-mix(in srgb,var(--card) 60%,transparent);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%238a90ad' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 11px center;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 3px 10px -5px rgba(20,28,71,.35);transition:box-shadow .15s,border-color .15s}
+.ctype select:hover{border-color:var(--tint-line)}
+.ctype select:focus{outline:none;border-color:var(--navy-l);box-shadow:0 0 0 3px var(--tint)}
+.ctype select option{color:#141414;background:#fff}
+@media(max-width:900px){.ctype select{font-size:max(16px,calc(16px*var(--fs,1)));min-height:40px}}
+@media(prefers-reduced-motion:reduce){.card.glass{transition:none}}
+@media print{body::before{display:none}.card.glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff}.ctype{display:none}}

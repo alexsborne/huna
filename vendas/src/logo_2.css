@@ -1,0 +1,14 @@
+/* ===== logo Nexo vetorial (funilvendas_2) =====
+   Sem retângulo/fundo: o logo (SVG, src/logo_nexo.svg) fica direto sobre o azul do cabeçalho e do menu.
+   Tamanhos = 80% do que o desenho ocupava antes (era 150px de imagem = ~136px visíveis no cabeçalho,
+   172px = ~156px no menu, 92px = ~83px encolhido, 104px = ~94px no celular). */
+.logo{background:none;border-radius:0;padding:0;box-shadow:none;display:flex;justify-content:center;line-height:0}
+.logo-svg{display:block;width:109px;height:auto;aspect-ratio:508.6/189.5;overflow:visible;
+  filter:drop-shadow(0 2px 5px rgba(8,12,40,.35));transition:width .18s ease}
+body.shrunk .logo{padding:0}
+body.shrunk .logo-svg{width:67px}
+.brand-side .logo{background:none;border-radius:0;box-shadow:none;padding:2px 0 0;justify-content:center}
+.brand-side .logo-svg{width:125px}
+@media(max-width:760px){.logo-svg{width:76px}}
+@media print{.logo-svg{filter:none}}
+.logo-home{display:inline-flex;color:inherit;border-radius:8px;cursor:pointer;transition:opacity .15s}.logo-home:hover{opacity:.85}.logo-home:focus-visible{outline:2px solid #fff;outline-offset:3px}

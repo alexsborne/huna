@@ -1,0 +1,40 @@
+/* funilvendas_5 — tema "Executivo": só visual; cálculos são os do funilvendas.html */
+[data-theme="exec"]{
+  --navy:#0f3d5e; --navy-d:#0b2239; --navy-l:#16577f;
+  --ink:#0f172a; --ink-2:#475569; --ink-3:#94a3b8;
+  --bg:#f3f6fa; --card:#fff; --line:#e2e8f0;
+  --tint:#e8f3f8; --tint-line:#c7e1ec; --stripe:#f8fafc; --hdr-sub:#a9c6da; --warn-bg:#fff7e6;
+  --s1:#0f7c90; --s2:#f08a4b; --s3:#2bb673; --s4:#f2b134; --s5:#d9577a; --s6:#5b7cfa; --s7:#7c4dbb; --s8:#e04f5f;
+  --good:#15803d; --warn:#b45309; --crit:#be123c;
+  --c1:#0f7c90; --c2:#f08a4b; --c3:#2bb673; --c4:#5b7cfa; --c5:#94a3b8; --c6:#7c4dbb; --c7:#f2b134; --c8:#d9577a; --c9:#38bdf8; --c10:#a3a948;
+}
+[data-theme="exec"] body{background:radial-gradient(1200px 500px at 85% -10%,#e3f1f7 0,transparent 60%),var(--bg);
+  font-family:"Inter","Segoe UI Variable","Segoe UI",Roboto,system-ui,sans-serif;letter-spacing:-.005em}
+[data-theme="exec"] #hdr,[data-theme="exec"] #hdr .hdr-in{background:linear-gradient(115deg,#0b2239 0%,#0f3d5e 55%,#0f7c90 130%)}
+[data-theme="exec"] #tabs{background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+[data-theme="exec"] .tab{font-weight:600;border-radius:10px 10px 0 0}
+[data-theme="exec"] .tab[aria-selected=true]{color:#0f7c90;border-bottom-color:#0f7c90;background:linear-gradient(#fff0,#e8f3f8)}
+/* cartões e blocos */
+[data-theme="exec"] .card,[data-theme="exec"] .kpi,[data-theme="exec"] .chart-card,[data-theme="exec"] #fbar,[data-theme="exec"] .vr-c,
+[data-theme="exec"] .panel>section,[data-theme="exec"] .box{border:1px solid var(--line)!important;border-radius:16px!important;
+  box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -12px rgba(15,23,42,.12)!important;transition:box-shadow .2s,transform .2s}
+[data-theme="exec"] .kpi:hover,[data-theme="exec"] .card:hover{box-shadow:0 2px 4px rgba(15,23,42,.06),0 14px 32px -12px rgba(15,61,94,.28)!important;transform:translateY(-1px)}
+[data-theme="exec"] .kpi b,[data-theme="exec"] .kpi .v,[data-theme="exec"] .kpi .val{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+[data-theme="exec"] h2.sec{font-weight:700;letter-spacing:.06em;color:var(--navy)}
+[data-theme="exec"] h2.sec::before{background:linear-gradient(#0f7c90,#2bb673)!important;border-radius:4px}
+/* tabelas */
+[data-theme="exec"] table{border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
+[data-theme="exec"] thead th{background:#0f3d5e!important;color:#fff!important;font-weight:600;letter-spacing:.02em;position:sticky;top:0;z-index:2}
+[data-theme="exec"] thead th:first-child{border-top-left-radius:10px}
+[data-theme="exec"] thead th:last-child{border-top-right-radius:10px}
+[data-theme="exec"] tbody tr:nth-child(even) td{background-color:#f8fafc}
+[data-theme="exec"] tbody tr:hover td{background-color:#e8f3f8!important}
+[data-theme="exec"] td{border-bottom:1px solid #eef2f7}
+[data-theme="exec"] td.x5n{text-align:right;white-space:nowrap}
+/* barra proporcional nas colunas numéricas (visual_5.js) */
+[data-theme="exec"] td.x5b{position:relative;z-index:0}
+[data-theme="exec"] td.x5b::before{content:"";position:absolute;z-index:-1;right:4px;top:22%;bottom:22%;width:calc(var(--p) * .9);background:linear-gradient(90deg,rgba(15,124,144,.10),rgba(15,124,144,.28));border-radius:6px}
+[data-theme="exec"] td.x5top{font-weight:700;color:#0f3d5e}
+/* botões e filtros */
+[data-theme="exec"] .btn,[data-theme="exec"] button.btn{border-radius:10px}
+[data-theme="exec"] .msel,[data-theme="exec"] select,[data-theme="exec"] input[type=search]{border-radius:10px}

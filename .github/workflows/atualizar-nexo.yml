@@ -1,11 +1,12 @@
-name: Atualizar Painel Nexo
+name: sincHuna — Funil de Pasta
 
 # Roda a rotina diária (login no Imobmeet -> extrai -> valida -> rebuild -> publica)
 # sem depender de nenhum computador local. Réplica em nuvem de automacao/atualizar.py
 # (ver automation/atualizar.py neste repositório, mesmo script com GIT_INPLACE=1).
 on:
   schedule:
-    - cron: '59 20 * * *'   # 17:59 America/Sao_Paulo (UTC-3, sem horário de verão)
+    - cron: '0 12 * * *'    # 09:00 em Brasília (UTC-3, sem horário de verão)
+    - cron: '0 19 * * *'    # 16:00 em Brasília
   workflow_dispatch: {}
 
 permissions:
@@ -15,6 +16,8 @@ jobs:
   atualizar:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      TZ: America/Sao_Paulo   # datas do painel e da mensagem do commit no horário de Brasília
     steps:
       - uses: actions/checkout@v4
 
