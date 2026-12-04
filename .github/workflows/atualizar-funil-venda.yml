@@ -10,10 +10,10 @@ name: sincHuna
 # do Actions de um repositório público são públicos e o log cita nomes e telefones.
 on:
   schedule:
-    # de hora em hora, das 9h às 19h em Brasília (UTC-3, sem horário de verão) = 12h a 22h UTC.
+    # de hora em hora, das 7h às 19h em Brasília (UTC-3, sem horário de verão) = 10h a 22h UTC.
     # Um ciclo leva ~60 a 80 min: se o anterior ainda estiver rodando, o próximo espera
     # (concurrency abaixo) e só um fica na fila; os horários que caírem no meio são pulados.
-    - cron: '0 12-22 * * *'
+    - cron: '0 10-22 * * *'
   workflow_dispatch:
     inputs:
       publicar:
