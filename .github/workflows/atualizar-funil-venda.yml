@@ -1,4 +1,4 @@
-name: Atualizar Funil de Venda
+name: sincHuna — Funil de Venda
 
 # Ciclo completo dos 5 painéis do Funil de Venda (funilvendas a funilvendas_5) sem
 # depender do computador local: extrai o funil 126 do Imobmeet, corrige contra o Kanban,
@@ -12,9 +12,6 @@ on:
   schedule:
     - cron: '10 12 * * *'   # 09:10 em Brasília (UTC-3), 10 min depois do Funil de Pasta
     - cron: '10 19 * * *'   # 16:10 em Brasília
-  # TEMPORÁRIO, para o teste antes do merge: roda o ciclo neste branch sem publicar
-  push:
-    branches: [automacao-nuvem-funil-venda]
   workflow_dispatch:
     inputs:
       publicar:

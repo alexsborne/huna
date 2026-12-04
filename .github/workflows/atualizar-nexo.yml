@@ -1,4 +1,4 @@
-name: Atualizar Painel Nexo
+name: sincHuna — Funil de Pasta
 
 # Roda a rotina diária (login no Imobmeet -> extrai -> valida -> rebuild -> publica)
 # sem depender de nenhum computador local. Réplica em nuvem de automacao/atualizar.py
