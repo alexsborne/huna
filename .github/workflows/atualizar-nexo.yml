@@ -12,6 +12,11 @@ on:
 permissions:
   contents: write
 
+# uma execução por vez (agendada, pelo celular ou manual); a seguinte espera a anterior terminar
+concurrency:
+  group: sinchuna-funil-pasta
+  cancel-in-progress: false
+
 jobs:
   atualizar:
     runs-on: ubuntu-latest
