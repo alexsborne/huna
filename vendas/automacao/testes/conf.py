@@ -7,7 +7,9 @@ CF='Contrato Finalizado'; CONTR={'Elaboração Contrato','Enviado para assinatur
 V=[r for r in B if r['etapa']==CF]; val=lambda r: float(r.get('valor_negocio') or 0)
 ym=lambda s:(lambda m: m and m.group(3)+'-'+m.group(2))(re.search(r'(\d\d)/(\d\d)/(\d{4})',s or ''))
 def brl(x): s=f'{x:,.2f}'.replace(',','X').replace('.',',').replace('X','.'); return 'R$\xa0'+s
-def pc(a,b): return (f'{100*a/b:.1f}'.replace('.',',')+'%') if b else '0%'
+from decimal import Decimal, ROUND_HALF_UP
+# arredonda como o navegador (toFixed/toLocaleString: meio para cima); o format do Python arredonda 1,25 para 1,2
+def pc(a,b): return (str(Decimal(100*a/b).quantize(Decimal('0.1'),ROUND_HALF_UP)).replace('.',',')+'%') if b else '0%'
 tot=sum(val(r) for r in V)
 ref_k=[str(len(V)) if len(V)<1000 else f'{len(V):,}'.replace(',','.'), brl(tot), brl(tot/len(V)),
        str(sum(1 for r in V if ym(r['ultima_atualizacao'])==__import__('datetime').date.today().strftime('%Y-%m'))), str(sum(1 for r in B if r['etapa'] in CONTR)), pc(len(V),len(B))]

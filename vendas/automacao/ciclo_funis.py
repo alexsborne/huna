@@ -152,7 +152,9 @@ def main():
         code, out = run([PY, str(TST / 'conf.py'), str(BASE), str(outdir)], timeout=900)
         ref = re.findall(r'REFERÊNCIA: vendas (\d+) valor (.*)', out)
         if code or out.count('ERROS: nenhum') != 4:
-            raise RuntimeError('aba Vendas Realizadas com divergência: ' + out.strip()[-600:])
+            # só os painéis com erro: o detalhe traz nomes de corretores e o log do Actions é público
+            ruins = [l.split(' ')[0] for l in out.splitlines() if '| ERROS:' in l and 'ERROS: nenhum' not in l]
+            raise RuntimeError('aba Vendas Realizadas com divergência nos painéis: ' + (', '.join(ruins) or 'conferência não rodou') + (f' (código {code})' if code else ''))
         log('Vendas Realizadas: {} vendas · {} (4 painéis conferem)'.format(*ref[-1]) if ref else 'Vendas Realizadas ok', True)
         code, out = run([PY, str(TST / 't12.py'), str(BASE), str(outdir)], timeout=900)
         if code or 'erros []' not in out or 'linhas 0' in out:
