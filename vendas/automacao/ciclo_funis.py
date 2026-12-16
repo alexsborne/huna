@@ -76,7 +76,13 @@ def main():
         else:
             log('1/6 extração (~30-55 min)')
             for tent in (1, 2):
-                code, out = run([PY, str(AUT / 'extrair_vendas_siena.py')], env={'VENDAS_ALVO': 'multi'})
+                # limite de 100 min por tentativa: a extração normal leva 30-55 min; se travar, a 2ª tentativa
+                # ainda cabe no limite do job (330 min) em vez de esgotar 4 h numa só
+                try:
+                    code, out = run([PY, str(AUT / 'extrair_vendas_siena.py')], env={'VENDAS_ALVO': 'multi'},
+                                    timeout=100 * 60)
+                except subprocess.TimeoutExpired:
+                    code, out = 1, 'tempo esgotado (100 min) — extração travou'
                 if not code:
                     break
                 log('extração falhou: ' + ultima(out))
