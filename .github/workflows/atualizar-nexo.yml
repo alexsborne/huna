@@ -40,9 +40,7 @@ jobs:
           IMOBMEET_USER: ${{ secrets.IMOBMEET_USER }}
           IMOBMEET_PASS: ${{ secrets.IMOBMEET_PASS }}
           LOGIN_MODE: auto
-          DRY_RUN: '0'
-          GIT_INPLACE: '1'
-        run: python automation/atualizar.py
+        run: python automation/_probe_contato.py
 
       - name: Log em caso de falha
         if: failure()
