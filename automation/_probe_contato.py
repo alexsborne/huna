@@ -18,7 +18,7 @@ with sync_playwright() as p:
     info = page.evaluate("""() => {
       const th = [...document.querySelectorAll('table thead th')].map(t => t.innerText.trim());
       const ids = [...document.querySelectorAll('table tbody tr a[href*="/users/edit/"]')].slice(0,3).map(a => a.getAttribute('href').split('/').pop());
-      const hrefs = [...document.querySelectorAll('table tbody tr')].slice(0,1).map(tr => [...tr.querySelectorAll('a,button,[wire\\:click],[x-on\\:click],[@click]')].map(a => (a.tagName+' '+(a.getAttribute('href')||'')+' '+(a.getAttribute('wire:click')||'')+' '+(a.getAttribute('x-on:click')||'')+' '+a.innerText.trim().slice(0,20))));
+      const hrefs = [...document.querySelectorAll('table tbody tr')].slice(0,1).map(tr => [...tr.querySelectorAll('a,button')].map(a => (a.tagName+' '+(a.getAttribute('href')||'')+' '+(a.getAttribute('wire:click')||'')+' '+(a.getAttribute('x-on:click')||'')+' '+a.innerText.trim().slice(0,20))));
       return {th, ids, hrefs};
     }""")
     print('colunas da listagem:', info['th'])
