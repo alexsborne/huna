@@ -52,10 +52,12 @@ jobs:
           IMOBMEET_USER: ${{ secrets.IMOBMEET_USER }}
           IMOBMEET_PASS: ${{ secrets.IMOBMEET_PASS }}
           LOGIN_MODE: auto
-          DRY_RUN: '0'
+          DRY_RUN: '1'
           GIT_INPLACE: '1'
         run: python automation/atualizar.py
 
+      - name: Contagem (teste)
+        run: python -c "import json;r=json.load(open('dados/rows.json'));print('cadastros',len(r),'com celular do corretor',sum(1 for x in r if x.get('resp_tel')))"
       - name: Log em caso de falha
         if: failure()
         run: cat automation/log.txt || true
