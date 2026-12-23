@@ -1,0 +1,61 @@
+name: Funil de Pasta (manual, fora do sincHuna)
+
+# Roda a rotina diária (login no Imobmeet -> extrai -> valida -> rebuild -> publica)
+# sem depender de nenhum computador local. Réplica em nuvem de automacao/atualizar.py
+# (ver automation/atualizar.py neste repositório, mesmo script com GIT_INPLACE=1).
+# Agendamento desligado em 04/12/2026 a pedido do usuário: o sincHuna atualiza só o
+# Funil de Venda. Continua disponível para rodar à mão (Actions > Run workflow).
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+# uma execução por vez (agendada, pelo celular ou manual); a seguinte espera a anterior terminar
+concurrency:
+  group: sinchuna-funil-pasta
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    # fixo: a imagem ubuntu-latest (26.04) às vezes vem sem o repositório do Ubuntu e o Playwright não instala as fontes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      TZ: America/Sao_Paulo   # datas do painel e da mensagem do commit no horário de Brasília
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar dependências
+        run: |
+          pip install -r automation/requirements.txt
+          for n in 1 2 3; do playwright install --with-deps chrome && break; [ $n = 3 ] && exit 1; sleep 30; done
+
+      - name: Celular dos corretores (painéis já publicados)
+        # O login da nuvem não abre mais a ficha de usuário do Imobmeet (HTTP 403), onde fica o
+        # celular do corretor. Reaproveita o celular dos painéis publicados pelo computador local
+        # em 06/12/2026 (ver automation/contatos_publicados.py). Não imprime nomes nem telefones.
+        run: |
+          V=608710f9c16b286fb296a0ddaa4c608a079eaf10
+          P=5386fb15b4b43d3723d968d76940d0572919e2be
+          git fetch -q --depth=1 origin $V $P
+          git show $V:funilvendas.html > "$RUNNER_TEMP/ct_venda.html"
+          git show $P:funilpastas.html > "$RUNNER_TEMP/ct_pasta.html"
+          python automation/contatos_publicados.py "dados/contatos.tsv" "$RUNNER_TEMP/ct_venda.html" "$RUNNER_TEMP/ct_pasta.html"
+
+      - name: Atualizar dados e publicar
+        env:
+          IMOBMEET_USER: ${{ secrets.IMOBMEET_USER }}
+          IMOBMEET_PASS: ${{ secrets.IMOBMEET_PASS }}
+          LOGIN_MODE: auto
+          DRY_RUN: '0'
+          GIT_INPLACE: '1'
+        run: python automation/atualizar.py
+
+      - name: Log em caso de falha
+        if: failure()
+        run: cat automation/log.txt || true
